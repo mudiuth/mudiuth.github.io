@@ -15,8 +15,8 @@
         <link rel="icon" href="favicon-de23e50b.svg">
         <link rel="shortcut icon" href="favicon-8114d1fc.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-2459343d.css">
-        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
         <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-3288dee9.js";
+            window.path_to_searchindex_js = "searchindex-c71fe549.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-c56f5554.js"></script>
+        <script src="toc-40a5d2f4.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -205,9 +205,9 @@ Nmap done: 1 IP address (1 host up) scanned in 44.14 seconds
 </code></pre>
 <p>The machine is having two open ports. One is for web and anotherone is the database. Lets get to the web and see what we can get for ourselves.</p>
 <p>Below is what i found at the page.</p>
-<p><img src="./images/CAS/opening%20the%20server.png" alt="opening image"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/CAS/opening%20the%20server.png" alt="opening image"><span class="img-wrapper"><img src="./images/CAS/opening%20the%20server.png" alt="opening image"></span></label></p>
 <p>Well theres literally nothing much. At looking at this, i decided to check on the machine’s robots.txt for some important files. Remember it is what the developers use to disallow crawlers from accessing important files. Below are some of the content of the robots.txt its where i found the fst flag.
-<img src="./images/CAS/robots.png" alt="robots">
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/CAS/robots.png" alt="robots"><span class="img-wrapper"><img src="./images/CAS/robots.png" alt="robots"></span></label>
 well the flag is base64 encoded.Lets decode and submit.</p>
 <pre><code class="language-bash">echo "TmV0aGVybGFuZHMgRmxhZzogYjI1ZjczNTAyYjg2MmVjZTJjYTRjMzliZmU0YTU3M2Q=" | base64 -d
 </code></pre>
@@ -216,18 +216,18 @@ well the flag is base64 encoded.Lets decode and submit.</p>
 <pre><code class="language-bash">grep "^Allow:" robots.txt | cut -d' ' -f2 &gt; directories.txt
 </code></pre>
 <p>So after, i made a directory bruteforce and found only one folder that was redirected.</p>
-<p><img src="./images/CAS/ffuf.png" alt="bruteforce"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/CAS/ffuf.png" alt="bruteforce"><span class="img-wrapper"><img src="./images/CAS/ffuf.png" alt="bruteforce"></span></label></p>
 <p>I navigated to the page and it landed us on this page with my best DC characters</p>
-<p><img src="./images/CAS/CAS.png" alt="suicide squad"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/CAS/CAS.png" alt="suicide squad"><span class="img-wrapper"><img src="./images/CAS/CAS.png" alt="suicide squad"></span></label></p>
 <p>I found the flag in the source code when i pressed ctrl + u on firefox.</p>
-<p><img src="./images/CAS/src.png" alt="sorce"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/CAS/src.png" alt="sorce"><span class="img-wrapper"><img src="./images/CAS/src.png" alt="sorce"></span></label></p>
 <p>The flag was commented as an encoded comment. So i had to decode it.</p>
 <p><em>3 flags to go.. hmmm!</em></p>
 <p>After trying and fuzzing all possible ways, even tried bruteforcing a captcha, i realise that the website had a file inclusion vulnerability. and this was a break through. I decided to check the configuration file. When u append the <strong>.php</strong> u might get nothig, but when u visit the <strong>config</strong> as shown below, this will give u something interesting.</p>
-<p><img src="./images/CAS/file%20inclusion.png" alt="file inclusion"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/CAS/file%20inclusion.png" alt="file inclusion"><span class="img-wrapper"><img src="./images/CAS/file%20inclusion.png" alt="file inclusion"></span></label></p>
 <p>whenu decode the encoded text, u will get he flag
 <strong>Decode the encoded text twice</strong>
-<img src="./images/CAS/decode.png" alt="decode"></p>
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/CAS/decode.png" alt="decode"><span class="img-wrapper"><img src="./images/CAS/decode.png" alt="decode"></span></label></p>
 <p>That gave us the 3rd flag. So we had two remaining.
 Kept looking for different files in the server and till i got to some directory that looked like an encoded or hashed string. When u navigate to the member end point, below is what i got.</p>
 <pre><code class="language-bash">curl "http://10.241.20.42/CTF_AFRICA_SUMMIT_2026/?page=php://filter/convert.base64-encode/resource=member"
@@ -246,12 +246,12 @@ PD9waHAKc2Vzc2lvbl9zdGFydCgpOwppZiAoIWlzc2V0KCRfU0VTU0lPTlsndXNlciddKSkgeyBkaWUo
 &lt;/html&gt;
 </code></pre>
 <p>when i decoded the string, i found some endpoint that was leading to an achieved file as shown in the screen shot.
-<img src="./images/CAS/sucker.png" alt="sucker"></p>
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/CAS/sucker.png" alt="sucker"><span class="img-wrapper"><img src="./images/CAS/sucker.png" alt="sucker"></span></label></p>
 <p>I downloaded this file and in the file is where the other flag was located.</p>
 <p>The last flag was located in an image. She is the most pathetic character in the whole of DC i believe. Comic guys can relate. <strong>Hailey</strong>.
-<img src="./images/CAS/Harley.jpg" alt="Hailey">
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/CAS/Harley.jpg" alt="Hailey"><span class="img-wrapper"><img src="./images/CAS/Harley.jpg" alt="Hailey"></span></label>
 So in its meta data was the hint for the flag. When u use exiftool, there is a random string that u see.</p>
-<p><img src="./images/CAS/random.png" alt="meta"></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/CAS/random.png" alt="meta"><span class="img-wrapper"><img src="./images/CAS/random.png" alt="meta"></span></label></p>
 <p>This data is so very much random than what we might want to expect.
 The string is obfuscated using ROT13. and it was pointing to the flag. when decoded, it would make;</p>
 <pre><code class="language-text">Kenya Flag = md5("$country" . "$city" . "Summit")d
@@ -272,6 +272,9 @@ so if hash these using md5, we get the flag.</p>
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
+                            <a rel="next prefetch" href="bedside.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
 
                         <div style="clear: both"></div>
                     </nav>
@@ -283,6 +286,9 @@ so if hash these using md5, we get the flag.</p>
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
+                    <a rel="next prefetch" href="bedside.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
             </nav>
 
         </div>
@@ -293,6 +299,22 @@ so if hash these using md5, we get the flag.</p>
         <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
         <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
 
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
 
 
         <script>
@@ -302,11 +324,11 @@ so if hash these using md5, we get the flag.</p>
 
         <script src="elasticlunr-ef4e11c1.min.js"></script>
         <script src="mark-09e88c2c.min.js"></script>
-        <script src="searcher-c2a407aa.js"></script>
+        <script src="searcher-09f2665d.js"></script>
 
         <script src="clipboard-1626706a.min.js"></script>
         <script src="highlight-abc7f01d.js"></script>
-        <script src="book-a0b12cfe.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 
