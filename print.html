@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-da8fcda7.js";
+            window.path_to_searchindex_js = "searchindex-5e2a9539.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-40a5d2f4.js"></script>
+        <script src="toc-3fd52847.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -1027,6 +1027,86 @@ torch.save(Payload(), 'evil.pt')
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/bedside/root.png" alt="root"><span class="img-wrapper"><img src="images/bedside/root.png" alt="root"></span></label></p>
 <p>And finally you can supply the root flag.</p>
 <p>Thank you, I hope you enjoyed this.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="no_fa--cylab-walkthrough"><a class="header" href="#no_fa--cylab-walkthrough">No_FA — CyLab Walkthrough</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/No_Fa/No_Fa.png" alt="no fa"><span class="img-wrapper"><img src="images/No_Fa/No_Fa.png" alt="no fa"></span></label></p>
+<p>As you can see from the description, this is a <a href="https://learn.cylabacademy.org/library/765?page=1&amp;category=1&amp;difficulty=2">CyLab</a> challenge. It’s a pretty straightforward lab, just start the instance and follow along below. When you launch it, you get a short brief on the scenario plus some hints, so feel free to unlock them if you get stuck.</p>
+<h2 id="setting-up"><a class="header" href="#setting-up">Setting Up</a></h2>
+<p>I downloaded the leaked data and the app’s source code into my working directory, as shown below:</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/No_Fa/files.png" alt="files"><span class="img-wrapper"><img src="images/No_Fa/files.png" alt="files"></span></label></p>
+<p>After that, I had to go through the source code, and this was the most important part:</p>
+<pre><code class="language-python">def home():
+    if 'username' not in session or session['logged'] == 'false':
+        flash('Please login to access this page', 'red')
+        return redirect(url_for('login'))
+    
+    flag = "No flag for you!!"
+    if session.get('username') == 'admin':
+        flag = os.getenv('FLAG')
+    
+    return render_template("index.html", flag=flag)
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        user = db.get_user_by_username(username)
+        if user and hashlib.sha256(password.encode()).hexdigest() == user['password']:
+            if user['two_fa']:
+                # Generate OTP
+                otp = str(random.randint(1000, 9999))
+                session['otp_secret'] = otp
+                session['otp_timestamp'] = time.time()
+                session['username'] = username
+                session['logged'] = 'false'
+                # send OTP to mail ---
+                return redirect(url_for('two_fa'))
+            else:
+                session['username'] = username
+                session['logged'] = 'true'
+                flash('Login successful!', 'green')
+                return redirect(url_for('home'))
+        else:
+            flash('Invalid username or password', 'red')
+    return render_template('login.html')
+</code></pre>
+<h2 id="breaking-down-the-login-logic"><a class="header" href="#breaking-down-the-login-logic">Breaking Down the Login Logic</a></h2>
+<p>This login logic was the big fish. Here’s how it works once you review it:</p>
+<p>The app first opens into a login page and waits for the user to log in. When the user logs in as admin, they get the flag printed on the home screen. To log in, the user has to supply a username and a password. The app checks if the username exists in the db, then compares the hash of the entered password with the stored hash in the system.</p>
+<p>The biggest mistake here is that the hash isn’t salted. Salting a hash is the process of adding extra “data-padding” so the hash is harder to crack, even with rainbow tables, even when the db gets leaked. So this is the important part of the code, but it doesn’t stop there. After logging in as a legit user, an OTP code gets generated using the random module, and the value sits between 1000 and 9999, from this line:</p>
+<pre><code class="language-python">otp = str(random.randint(1000, 9999))
+</code></pre>
+<p>That’s only 9,000 possible values. Combined with a short expiry window on the OTP, that’s a small enough space to brute-force, which is exactly what made up the second half of the attack.</p>
+<h2 id="step-1-cracking-the-password"><a class="header" href="#step-1-cracking-the-password">Step 1: Cracking the Password</a></h2>
+<p>So this is the map of our attack. I started by checking the leaked data and found out it was db information.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/No_Fa/db.png" alt="db"><span class="img-wrapper"><img src="images/No_Fa/db.png" alt="db"></span></label></p>
+<p>According to the image, this is for SQLite3, so I opened it up.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/No_Fa/info.png" alt="info"><span class="img-wrapper"><img src="images/No_Fa/info.png" alt="info"></span></label></p>
+<p>As you can see, there’s a lot of good info here including the admin hash, and we already know admin is a user. So two tools came to mind at that point: John the Ripper and Hashcat. I went with Hashcat because it’s simpler for me.</p>
+<p>I ran:</p>
+<pre><code class="language-bash">hashcat -m 1400 -a 0 hash.txt /usr/share/wordlists/rockyou.txt
+</code></pre>
+<p>And within a few seconds, the hash was cracked.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/No_Fa/hashcat.png" alt="hashcat"><span class="img-wrapper"><img src="images/No_Fa/hashcat.png" alt="hashcat"></span></label></p>
+<p>To see the password, run the same command and append <code>--show</code> like this:</p>
+<pre><code class="language-bash">hashcat -m 1400 -a 0 hash.txt /usr/share/wordlists/rockyou.txt --show
+</code></pre>
+<p>And that’s the password.</p>
+<h2 id="step-2-brute-forcing-the-otp"><a class="header" href="#step-2-brute-forcing-the-otp">Step 2: Brute-Forcing the OTP</a></h2>
+<p>So after entering the password, I had to brute-force the OTP. Remember, back in the code, it showed that the OTP would expire in 2 minutes. That’s the time we had. So first I had to generate the wordlist I’d use to brute-force it, using the seq tool.</p>
+<pre><code class="language-bash">seq -w 1000 9999 &gt; otp.txt
+</code></pre>
+<p>Now that we have the wordlist, we can run the ffuf command as shown below.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/No_Fa/ffuf.png" alt="fuf"><span class="img-wrapper"><img src="images/No_Fa/ffuf.png" alt="fuf"></span></label></p>
+<p>And there you have the OTP.</p>
+<h2 id="takeaways"><a class="header" href="#takeaways">Takeaways</a></h2>
+<p>This lab is a good reminder of two classic auth mistakes:</p>
+<ul>
+<li>Unsalted password hashes turn a database leak straight into a password leak, especially against wordlists like rockyou.txt.</li>
+<li>Small, predictable OTP spaces (like a 4-digit numeric code) are brute-forceable well within a short expiry window if there’s no rate limiting or lockout.</li>
+</ul>
+<p>Hope you enjoyed it.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="soc-lab-101"><a href="#soc-lab-101" class="header">SOC Lab 101</a></h1>
 <h2 id="security-operations-center-homelab-101"><a class="header" href="#security-operations-center-homelab-101">Security Operations Center Homelab 101</a></h2>
