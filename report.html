@@ -1,0 +1,872 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>report - Soc HomeLab</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-1d47263c.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-d024c734.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Soc HomeLab</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="executive-summary"><a class="header" href="#executive-summary">Executive Summary</a></h2>
+<p>This assessment was conducted against internet-facing assets belonging to BlueCube
+and its associated platforms (kbet.ug and related subdomains) to
+identify security weaknesses that could be exploited by a real-world attacker,
+and to evaluate the business risk these weaknesses represent.</p>
+<p>The findings in this report show that a significant amount of internal
+infrastructure is unintentionally exposed to the public internet. Staging
+and testing environments (uat.kbet.ug), internal monitoring tools
+(server-status pages), and private API documentation are all reachable by
+anyone, without needing to compromise anything first. On their own, several
+of these findings may look minor. Combined, they give an attacker a working
+map of the internal network, the technology stack, and the API surface —
+the same reconnaissance an attacker would need before attempting fraud,
+account takeover, or a direct attack on production systems.
+Of particular concern for a betting and payments platform:</p>
+<ul>
+<li><strong>Staging environments are exposed to the internet.</strong> uat.kbet.ug should
+only be reachable internally; as configured, it gives an external party
+the same visibility a developer would have.</li>
+<li><strong>The private API specification is publicly downloadable.</strong> This
+document lists every endpoint in the platform, including which ones
+require authentication and which do not.. effectively a floor plan of
+the application handed to anyone who asks for it.</li>
+<li><strong>Multiple endpoints do not enforce authentication where they arguably should</strong>, including several with admin, internal, or provider-callback
+naming (casino admin, payment provider webhooks, mobile money callbacks).</li>
+<li><strong>Internal server diagnostics pages (server-status) are reachable externally</strong> on more than one host, which is how a related, earlier
+disclosure at BlueCube surfaced live mobile money transaction traffic.</li>
+<li><strong>A shared, off-premise marketing site (site.bluecube.co.ug) is already showing signs of compromise</strong> — directory enumeration returned redirects
+to pornographic and unrelated third-party content, which typically
+indicates the CMS or its plugins have already been exploited by an
+unrelated party if not intended.</li>
+<li><strong>No account lockout or rate limiting appears to be enforced</strong> on
+authentication-adjacent endpoints, meaning credential stuffing and
+brute-force attacks against real user accounts are currently
+unconstrained.</li>
+</ul>
+<p>None of the findings above required credentials, insider access, or
+specialised tooling to discover. They were found using publicly available
+reconnaissance tools and methodology, in line with early-stage tactics
+described in the MITRE ATT&amp;CK framework. This means the same findings are
+realistically discoverable by any motivated external attacker, not just an
+authorised tester.</p>
+<p>The remainder of this report details how each finding was identified, and
+is followed by a request for expanded access to allow deeper testing
+(including account takeover and fraud-path scenarios) that cannot safely
+or completely be assessed from a purely external vantage point.</p>
+<h2 id="request-for-expanded-access"><a class="header" href="#request-for-expanded-access">Request for Expanded Access</a></h2>
+<p>The findings so far were obtained through black-box, unauthenticated
+reconnaissance and testing. To move from “this looks exposed” to “this is
+exploitable, and here is exactly how, and here is the fix,” this
+assessment needs to go a step further and test from the position of a
+legitimate but malicious user which black-box testing alone cannot
+safely or fully simulate.</p>
+<p>I am requesting the following, scoped strictly to the assets already
+listed in this report:</p>
+<ol>
+<li>
+<p><strong>A dedicated test/staging server or sandboxed access path</strong>, separate
+from production, so that authenticated and exploit-verification testing
+(e.g. race conditions, IDOR confirmation, privilege escalation attempts)
+can be carried out without risk to real user data, real funds, or live
+betting markets. The goal of this phase is vulnerability identification, not exploitation of production systems.</p>
+</li>
+<li>
+<p><strong>A minimum of two test accounts on kbet</strong>, with real but disposable
+registration details (separate email inboxes), so that account
+takeover, IDOR, and privilege-boundary testing can be performed
+correctly. Testing account takeover with a single account is not
+possible since it requires a “victim” account and an “attacker” account
+to confirm whether one user can access, modify, or act on another
+user’s data (bets, balance, personal details, password reset flow).</p>
+</li>
+</ol>
+<p>This access is requested for the explicit purpose of getting ahead of a real attacker before they discover and exploit these paths independently. There is currently no way to confirm whether the platform has already been targeted through these vectors, and the exposures identified in this report suggest the attack surface has been discoverable for some time. This work will also produce concrete input for monitoring and alerting, specifically documenting what a real account-takeover attempt or credential-stuffing run would look like in application logs, so that detection capability can be built alongside remediation efforts.</p>
+<p>All testing will remain strictly scoped to the assets explicitly authorised under this engagement. Production user accounts, real payment flows, and third-party systems outside BlueCube’s direct control will not be touched at any point, in order to avoid any risk of data corruption or financial impact.</p>
+<p>According to an <a href="https://observer.ug/viewpoint/ugandas-financial-sector-must-rethink-cybersecurity-in-2026/">Observer</a>, the cybersecurity of uganda is drifting from only being able to protect against, but also the down time, business continuity and recovery. Betting contributes about <strong>8 Trillion UGX</strong> every financial year according to the ministry of finance. This is a lot of money to leave unregulated, may be not today or tomorrow but with time, compliance will become stricter than it is, it will be better if we are found ready.</p>
+<h2 id="subdomain-enumeration"><a class="header" href="#subdomain-enumeration">Subdomain Enumeration</a></h2>
+<p>The assessment began with subdomain enumeration to map all internet-facing assets belonging to BlueCube, replicating the reconnaissance phase an external attacker would conduct before attempting any exploitation. Multiple tools were used in combination to maximize coverage and cross-validate results.</p>
+<p><em>with ffuf</em></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/bluecube/sub_domains.png" alt="sub_d"><span class="img-wrapper"><img src="./images/bluecube/sub_domains.png" alt="sub_d"></span></label></p>
+<p><em>with subfinder</em></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/bluecube/sub_finder.png" alt="sub_f"><span class="img-wrapper"><img src="./images/bluecube/sub_finder.png" alt="sub_f"></span></label></p>
+<p>Since subfinder is known to return noise alongside valid results, the output was filtered using <strong>httpx</strong> to confirm which subdomains were actively responding.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/bluecube/live.png" alt="live"><span class="img-wrapper"><img src="./images/bluecube/live.png" alt="live"></span></label></p>
+<p>Cross-referencing the results from all three tools produced a consolidated list of live, internet-facing targets. Noise was eliminated and the remaining assets were prioritized for further testing based on their likely business function and exposure level.</p>
+<pre><code class="language-html">- quickpay.bluecube.co.ug
+- analytics.bluecube.co.ug / www.analytics.bluecube.co.ug
+- mail.bluecube.co.ug / webmail.bluecube.co.ug
+- veu-admin.bluecube.co.ug
+- vivo-admin.bluecube.co.ug / vivo.bluecube.co.ug
+- advance.bluecube.co.ug (confirmed no longer active)
+- helpdesk.bluecube.co.ug (confirmed running legacy software)
+- apis.bluecube.co.ug
+- web-01.bluecube.co.ug
+- beta-simplysmsadmin.bluecube.co.ug
+- bonnet.bluecube.co.ug
+- new.bluecube.co.ug / news.bluecube.co.ug
+- site.bluecube.co.ug / www.site.bluecube.co.ug
+- www.bluecube.co.ug
+</code></pre>
+<h3 id="quickpaybluecubecoug"><a class="header" href="#quickpaybluecubecoug">quickpay.bluecube.co.ug</a></h3>
+<p>Directory enumeration surfaced a mix of expected 403s and a few findings
+worth following up on:</p>
+<pre><code class="language-bash">htaccess [Status: 403, Size: 971, Words: 99, Lines: 43]
+.htpasswd [Status: 403, Size: 971, Words: 99, Lines: 43]
+.hta [Status: 403, Size: 971, Words: 99, Lines: 43]
+assets [Status: 301, Size: 239, Words: 14, Lines: 8]
+git [Status: 301, Size: 236, Words: 14, Lines: 8]
+nagios [Status: 200, Size: 991, Words: 100, Lines: 40]
+server-status [Status: 200, Size: 974, Words: 99, Lines: 43]
+test [Status: 500, Size: 22, Words: 3, Lines: 1]
+</code></pre>
+<p><code>/git</code> and <code>/test</code> stood out as worth deeper follow-up. An exposed <code>/git</code> path may indicate a reachable <code>.git</code> directory, which would represent a source code disclosure risk.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/bluecube/quickpay_git.png" alt="git"><span class="img-wrapper"><img src="./images/bluecube/quickpay_git.png" alt="git"></span></label></p>
+<p>The <code>/test</code> endpoint returning a 500 Internal Server Error suggests unhandled input handling, which warrants further fuzzing. The <code>/server-status</code> path returns a <code>200 OK</code> at the directory level but responds with <code>Forbidden</code> when accessed directly, indicating inconsistent access controls that will be revisited with targeted testing.</p>
+<p>Additionally, this host exposes <code>/api/auth/config</code> to unauthenticated requests. An authentication configuration endpoint should not be readable prior to login. Depending on its contents, this endpoint may leak information about the authentication provider, supported flows, or client configuration details that could narrow down viable credential-based attack paths.</p>
+<h3 id="analyticsbluecubecoug"><a class="header" href="#analyticsbluecubecoug">analytics.bluecube.co.ug</a></h3>
+<p>Findings mirror those observed on quickpay.bluecube.co.ug. The same access control patterns and restrictions apply. This host has been flagged for a deeper assessment pass in a subsequent phase.</p>
+<h3 id="wwwanalyticsbluecubecoug"><a class="header" href="#wwwanalyticsbluecubecoug">www.analytics.bluecube.co.ug</a></h3>
+<p>This host exposed more of its directory structure, though most paths
+remain access-controlled:</p>
+<pre><code class="language-bash">.htpasswd               [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 879ms]
+.hta                    [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 1033ms]
+.htaccess               [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 1045ms]
+~bin                    [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 245ms]
+~lp                     [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 179ms]
+~nobody                 [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 1516ms]
+~mail                   [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 1047ms]
+assets                  [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 963ms]
+cgi-bin                 [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 231ms]
+cgi-bin/                [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 549ms]
+error                   [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 246ms]
+icons                   [Status: 200, Size: 0, Words: 1, Lines: 1, Duration: 548ms]
+media                   [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 3014ms]
+nagios                  [Status: 200, Size: 991, Words: 100, Lines: 40, Duration: 3248ms]
+server-status           [Status: 200, Size: 974, Words: 99, Lines: 43, Duration: 1180ms]
+static                  [Status: 403, Size: 985, Words: 100, Lines: 43, Duration: 1435ms]
+:: Progress: [4614/4614] :: Job [1/1] :: 10 req/sec :: Duration: [0:07:56] :: Errors: 131 ::
+</code></pre>
+<h3 id="mailbluecubecoug"><a class="header" href="#mailbluecubecoug">mail.bluecube.co.ug</a></h3>
+<p>Confirmed as a mail server. An <code>nmap</code> scan returned:</p>
+<pre><code class="language-bash">──(r00t3r㉿r00t3r)-[~/myhacks/targets/bluecube/web_tests]
+└─$ nmap mail.bluecube.co.ug         
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-08-27 11:58 +0300
+Nmap scan report for mail.bluecube.co.ug (172.16.1.5)
+Host is up (0.027s latency).
+Not shown: 982 filtered tcp ports (no-response), 11 filtered tcp ports (admin-prohibited)
+PORT    STATE  SERVICE
+22/tcp  open   ssh
+25/tcp  open   smtp
+80/tcp  open   http
+443/tcp closed https
+587/tcp open   submission
+993/tcp open   imaps
+995/tcp open   pop3s
+
+Nmap done: 1 IP address (1 host up) scanned in 5.38 seconds
+</code></pre>
+<p>The <code>TRACE</code> HTTP method is enabled on this host. When enabled, TRACE can be leveraged in Cross-Site Tracing (XST) attacks to steal session cookies in combination with cross-site scripting. Additionally, the SMTP configuration should be reviewed for open-relay behaviour, which could allow the server to be abused to send unsolicited or spoofed email on behalf of BlueCube. Both issues are flagged for follow-up testing.</p>
+<h3 id="webmailbluecubecoug"><a class="header" href="#webmailbluecubecoug">webmail.bluecube.co.ug</a></h3>
+<p>Gated in the same manner as the other internal-facing hosts checked so far.</p>
+<h3 id="sitebluecubecoug-and-wwwsitebluecubecoug"><a class="header" href="#sitebluecubecoug-and-wwwsitebluecubecoug">site.bluecube.co.ug (and www.site.bluecube.co.ug)</a></h3>
+<p>This is the standout finding of the reconnaissance phase. Unlike the other hosts examined, this domain is a shared, off-premise WordPress instance with a wide and inconsistent range of exposure. Directory bruteforcing using gobuster with the common.txt wordlist returned the following:</p>
+<details>
+<summary><strong>Click to expand — Gobuster directory enumeration output (site.bluecube.co.ug)</strong></summary>
+<pre><code class="language-bash">└─$ gobuster dir -u https://site.bluecube.co.ug/ -w /usr/share/wordlists/dirb/common.txt 
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) &amp; Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     https://site.bluecube.co.ug/
+[+] Method:                  GET
+[+] Threads:                 10
+[+] Wordlist:                /usr/share/wordlists/dirb/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8.2
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+.web                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/web-design-hosting/]
+_                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/__trashed/]
+~adm                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/adm-adm-kumar-rehberi-pinco-casino-ile-kazanmann-2/]
+~mail                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/~mail/]
+~test                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/testimonials/]
+~user                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/user-experience/]
+0                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/]
+01                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/0150-2/]
+1                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/1/]
+2                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/2/]
+21                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/21bets-bypass-block-tool-quick-access/]
+3                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/3/]
+404                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/404/]
+5                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/5/]
+7                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/777vault-best-games-your-ultimate-gaming-spot/]
+8                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/888starz-login-saytida-oson-va-tez-foydalanish-imkoniyatlari-nimani-anglatadi/]
+a                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/about-us/]
+A                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/about-us/]
+about                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/about-us/]
+About                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/about-us/]
+about-us             (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/about-us/]
+ac                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/acebet-access-restricted-countries-gaming/]
+ad                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/adm-adm-kumar-rehberi-pinco-casino-ile-kazanmann-2/]
+adm                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/adm-adm-kumar-rehberi-pinco-casino-ile-kazanmann-2/]
+ADM                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/adm-adm-kumar-rehberi-pinco-casino-ile-kazanmann-2/]
+admin                (Status: 302) [Size: 0] [--&gt; https://site.bluecube.co.ug/wp-admin/]
+ap                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/apostar-com-responsabilidade-como-plinko-promove-a/]
+as                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/team/ashraf-ajobe/]
+atom                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/feed/atom/]
+b                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/best-betting-sites-that-prioritize-clear-navigation-and-player-comfort/]
+B                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/best-betting-sites-that-prioritize-clear-navigation-and-player-comfort/]
+be                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/best-betting-sites-that-prioritize-clear-navigation-and-player-comfort/]
+best                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/best-betting-sites-that-prioritize-clear-navigation-and-player-comfort/]
+big                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/biggest-casino-wins-and-losses-a-thrilling-journey/]
+bl                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/blog/]
+blog                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/blog/]
+Blog                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/Blog/]
+blue                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/blue-cube-experiential-team-receives-ibasco-league-sponsorship-award/]
+br                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/branding/]
+brand                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/branding/]
+c                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/career/]
+ca                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/career/]
+C                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/career/]
+car                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/career/]
+career               (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/career/]
+cart                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/cart/]
+cas                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/casino-ohne-deutsche-lizenz-bringt-frischen-wind-in-die-welt-der-online-spielautomaten/]
+cat                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/category/]
+category             (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/category/]
+ch                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/checkout/]
+check                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/checkout/]
+checkout             (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/checkout/]
+chris                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/christopher-ainembabazi-wins-first-toyota-wish-in-kagwirawos-eyase-promotion/]
+co                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/collections/]
+collection           (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/collection/]
+com                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/coming-soon/]
+comment-page-1       (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/]
+con                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/conseils-de-jeu-responsable-astuces-pour-profiter/]
+cont                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/contact/]
+contact              (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/contact/]
+Contact              (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/Contact/]
+cr                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/crypto-landing/]
+crypt                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/crypto-landing/]
+crypto               (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/crypto-landing/]
+D                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/de-impact-van-technologie-op-de-toekomst-van/]
+d                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/de-impact-van-technologie-op-de-toekomst-van/]
+dashboard            (Status: 302) [Size: 0] [--&gt; https://site.bluecube.co.ug/wp-admin/]
+de                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/de-impact-van-technologie-op-de-toekomst-van/]
+dev                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/development/]
+devel                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/development/]
+develop              (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/development/]
+development          (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/development/]
+di                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/die-geheimen-strategien-der-prominenten-im/]
+dig                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/digital-marketing/]
+digital              (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/digital-marketing/]
+documents            (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/documents/]
+e                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/einfluss-des-standorts-auf-das-casino-erlebnis/]
+E                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/einfluss-des-standorts-auf-das-casino-erlebnis/]
+el                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/el-futuro-de-las-tendencias-en-el-juego-que-nos/]
+embed                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/]
+en                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/team/enock-mugabi/]
+ex                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/exkluziv-elmenyek-a-high-roller-kaszinok-vilagaban/]
+explore              (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/explore-casiboncasino-the-proven-path-to-swift-payments-and-safe-withdrawals/]
+f                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/famous-personalities-who-changed-the-game-of/]
+fa                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/famous-personalities-who-changed-the-game-of/]
+F                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/famous-personalities-who-changed-the-game-of/]
+faq                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/faq/]
+FAQ                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/FAQ/]
+favicon.ico          (Status: 302) [Size: 0] [--&gt; https://site.bluecube.co.ug/wp-content/uploads/2024/11/cropped-Blue-Cube-Logo-1-32x32.png]
+feed                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/feed/]
+for                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/forst-avanserte-strategier-i-casinoer-en/]
+fr                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/free-spins-add-a-fresh-layer-of-excitement-to-netents-most-engaging-online-pokies/]
+free                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/free-spins-add-a-fresh-layer-of-excitement-to-netents-most-engaging-online-pokies/]
+G                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/gambling-w-ronych-kulturach-jak-tradycje-wpywaj-na/]
+g                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/gambling-w-ronych-kulturach-jak-tradycje-wpywaj-na/]
+ga                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/gambling-w-ronych-kulturach-jak-tradycje-wpywaj-na/]
+gaming               (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/gaming/]
+gest                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/gestiona-tu-bankroll-estrategias-efectivas-para/]
+gestion              (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/gestiona-tu-bankroll-estrategias-efectivas-para/]
+get                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/get-2up-50-free-spins-now-amazing-bonus/]
+go                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/goksites-die-spelen-makkelijker-maken-zonder-in-te-leveren-op-plezier-en-betrouwbaarheid/]
+h                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/team/henry-kawuma/]
+H                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/team/henry-kawuma/]
+home                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/home-5/]
+Home                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/home-5/]
+how                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/how-technology-is-transforming-the-casino-world/]
+i                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/in-depth-knowledge-of-the-gambling-world-an/]
+I                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/in-depth-knowledge-of-the-gambling-world-an/]
+in                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/in-depth-knowledge-of-the-gambling-world-an/]
+index.php            (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/]
+it                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/it-consultancy/]
+item                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/project/item-1/]
+j                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/jak-zapobiega-uzalenieniu-od-hazardu-2/]
+J                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/jak-zapobiega-uzalenieniu-od-hazardu-2/]
+ja                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/jak-zapobiega-uzalenieniu-od-hazardu-2/]
+k                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/kagwirawo-blue-cube-experiential-team-visits-gulu-city/]
+l                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/leading-page-home-1/]
+L                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/leading-page-home-1/]
+live                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/live-auction/]
+login                (Status: 302) [Size: 0] [--&gt; https://site.bluecube.co.ug/wp-login.php]
+m                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/marketing/]
+M                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/marketing/]
+ma                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/marketing/]
+mail                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/mail/]
+mark                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/marketing/]
+market               (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/marketing/]
+marketing            (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/marketing/]
+master               (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/mastering-bankroll-management-strategies-for-4/]
+me                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/melbet-invites-casual-players-to-enjoy-straightforward-slots-without-the-fuss/]
+messaging            (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/messaging-communication/]
+mo                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/mobile-commerce/]
+mobi                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/mobile-commerce/]
+mobil                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/mobile-commerce/]
+mobile               (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/mobile-commerce/]
+my                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/my-account/]
+my-account           (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/my-account/]
+n                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/navegar-en-un-casino-online-argentina-y-encontrar-juegos-que-combinan-diversion-con-sencillez-intuitiva/]
+N                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/navegar-en-un-casino-online-argentina-y-encontrar-juegos-que-combinan-diversion-con-sencillez-intuitiva/]
+nav                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/navegar-en-un-casino-online-argentina-y-encontrar-juegos-que-combinan-diversion-con-sencillez-intuitiva/]
+ne                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/nederlandse-casino-pc-2026-nieuwe-spelregels/]
+no                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/team/noah-a-nyabwana/]
+O                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/odkryj-tajemnice-skutecznego-grania-w-malina-casino-kasyna-online-zyskuja-na-popularnosci-wsrod-grac/]
+o                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/odkryj-tajemnice-skutecznego-grania-w-malina-casino-kasyna-online-zyskuja-na-popularnosci-wsrod-grac/]
+on                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/online-gokken-versus-fysiek-gokken-wat-zijn-de-grootste-verschillen/]
+online               (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/online-gokken-versus-fysiek-gokken-wat-zijn-de-grootste-verschillen/]
+p                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/pervye-shagi-v-mire-pin-up-casino-kak-nachat-igrat/]
+P                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/pervye-shagi-v-mire-pin-up-casino-kak-nachat-igrat/]
+page2                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/page/2/]
+page1                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/]
+pic                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/pictorial-blue-cube-experiential-showers-kagwirawo-bettors-with-gifts-in-kalangala/]
+pop                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/populaire-casinospellen-een-gedetailleerde-uitleg/]
+pr                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/pricing/]
+pricing              (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/pricing/]
+privacy              (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/privacy-policy/]
+priv                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/privacy-policy/]
+Privacy              (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/privacy-policy/]
+privacy-policy       (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/privacy-policy/]
+pro                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/product-design/]
+prod                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/product-design/]
+product              (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/product-design/]
+ps                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/psychologische-effecten-van-gokken-een-diepgaande/]
+r                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/reglementations-legales-et-enjeux-du-jeu-ce-que/]
+R                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/reglementations-legales-et-enjeux-du-jeu-ce-que/]
+rdf                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/feed/rdf/]
+reg                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/reglementations-legales-et-enjeux-du-jeu-ce-que/]
+review               (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/reviewing-the-pros-and-cons-of-popular-casino-games-what-you-need-to-know-when-it-comes-to-the-world/]
+ro                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/team/robert-i-busingye/]
+robots.txt           (Status: 200) [Size: 120]
+rss                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/feed/]
+rss2                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/feed/]
+s                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/saas-landing/]
+S                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/saas-landing/]
+sa                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/saas-landing/]
+se                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/services/]
+serv                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/services/]
+service              (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service/]
+services             (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/services/]
+Services             (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/Services/]
+sh                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/shop/]
+shop                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/shop/]
+sitemap.xml          (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/wp-sitemap.xml]
+sm                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/smart-sales-and-consumer-promotions/]
+so                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/software-development-2/]
+soft                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/software-development-2/]
+software             (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/software-development-2/]
+Software             (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/software-development-2/]
+sp                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/spielspas-trifft-auf-echtes-geld-im-casino-echtgeld-online-was-neulinge-schnell-erkennen/]
+st                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/stay-in-control-essential-tips-for-responsible-2/]
+t                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/tc-check-https-test1-com/]
+T                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/tc-check-https-test1-com/]
+te                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/team/]
+team                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/team/]
+tech                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/technologie-promuje-svt-hazardnich-her-a-jejich/]
+technology           (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/technology-services/]
+tel                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/telegram-nude-channel/]
+Technology           (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/technology-services/]
+tele                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/telegram-nude-channel/]
+terms                (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/terms-conditions/]
+term                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/terms-conditions/]
+test                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/testimonials/]
+testimonial          (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/testimonials/]
+testimonials         (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/testimonials/]
+th                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/the-biggest-wins-and-losses-in-casino-history-how/]
+the                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/the-biggest-wins-and-losses-in-casino-history-how/]
+tip                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/tippek-es-trukkok-a-sikeres-magius-kaszinozashoz/]
+to                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/toekomstige-trends-in-de-kansspelwereld-wat-kunnen/]
+tracking             (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/tracking/]
+u                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/understanding-technology-x27-s-impact-on-casino/]
+U                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/understanding-technology-x27-s-impact-on-casino/]
+unlock               (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/unlock-amazing-casino-bonuses-your-guide-to-the-best-promotions-of-the-year-exploring-the-world-of-o/]
+US                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/user-experience/]
+us                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/user-experience/]
+user                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vision/user-experience/]
+v                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vinkkeja-voittavan-uhkapelaamisen-salaisuuksiin/]
+V                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vinkkeja-voittavan-uhkapelaamisen-salaisuuksiin/]
+vi                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/vinkkeja-voittavan-uhkapelaamisen-salaisuuksiin/]
+w                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/web-design-hosting/]
+W                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/web-design-hosting/]
+web                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/service-post/web-design-hosting/]
+will                 (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/team/william-kiwuuwa/]
+win                  (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/winning-at-gambling-top-tips-and-tricks-from-crazy/]
+wp-admin             (Status: 301) [Size: 245] [--&gt; https://site.bluecube.co.ug/wp-admin/]
+wp-content           (Status: 301) [Size: 247] [--&gt; https://site.bluecube.co.ug/wp-content/]
+wp-includes          (Status: 301) [Size: 248] [--&gt; https://site.bluecube.co.ug/wp-includes/]
+xmlrpc.php           (Status: 405) [Size: 42]
+z                    (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/zhoary-stavkalarmen-ojnaudy-tiimdi-strategijalary/]
+zh                   (Status: 301) [Size: 0] [--&gt; https://site.bluecube.co.ug/zhoary-stavkalarmen-ojnaudy-tiimdi-strategijalary/]
+Progress: 4613 / 4613 (100.00%)
+===============================================================
+Finished
+===============================================================
+                                                                                                                                          
+┌──(r00t3r㉿r00t3r)-[~/myhacks/targets/bluecube/web_tests┌──(r00t3r㉿r00t3r)-[~/myhacks/targets/bluecube/web_tests]
+</code></pre>
+</details>
+More significantly, a number of single-letter and short wordlist entries 
+redirected to **pornographic content and a "telegram nude channel" listing hosted on the same domain** This is a strong indicator that 
+the WordPress instance (or a plugin) has already been compromised by an 
+unrelated third party and is being used to host or redirect to unrelated 
+malicious/adult content. This is a live indicator of compromise, not a 
+theoretical risk, and should be escalated regardless of the outcome of 
+the rest of this assessment.
+<p>Because this is a shared, off-premise server, scanning was deliberately
+throttled to avoid impacting other tenants, which limited how deep this
+host could be tested within scope.</p>
+<h3 id="consolidated-finding-exposed-server-status"><a class="header" href="#consolidated-finding-exposed-server-status">Consolidated finding: exposed server-status</a></h3>
+<p>Across multiple hosts (quickpay, analytics, www.analytics), an Apache
+<code>server-status</code> path returns evidence of being live, but direct access
+returns <code>Forbidden</code> inconsistently across hosts. Notably,
+<code>http://analytics.bluecube.co.ug/server-status</code> was confirmed live and
+accessible without restriction. This is the same class of exposure that
+led to a previous disclosure where a live <code>server-status</code>
+page leaked real-time mobile money transaction traffic. This needs to
+be prioritised for remediation independent of the rest of this report.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/bluecube/server-status.png" alt="server"><span class="img-wrapper"><img src="./images/bluecube/server-status.png" alt="server"></span></label></p>
+<h2 id="narrowing-the-attack-path"><a class="header" href="#narrowing-the-attack-path">Narrowing the Attack Path</a></h2>
+<p>Based on the above, testing was narrowed to four hosts for deeper,
+scenario-driven attack path development:</p>
+<ul>
+<li><strong>analytics.bluecube.co.ug:80</strong></li>
+<li><strong>uat.kbet.ug</strong> (used in place of the production kbet.ug host to avoid impacting live users)</li>
+<li><strong>quickpay.bluecube.co.ug</strong></li>
+<li><strong>site.bluecube.co.ug</strong>  (least priority)</li>
+</ul>
+<p>The goal at this stage is to establish entry or admin-level access on
+one of these hosts.</p>
+<p>No IDOR has been confirmed yet on these targets, though testing is
+ongoing. Direct credential bruteforcing against kbet is not viable —
+account lockout is enforced after repeated failed attempts, which is a
+positive control, though it was trivial to trigger simultaneously across
+multiple accounts, suggesting no IP-based blocking or rate limiting sits
+in front of the lockout mechanism itself, this is a distinction worth
+including in remediations: <strong>account lockout alone does not stop distributed or low-and-slow credential stuffing.</strong></p>
+<h2 id="kbet-and-uatkbetug"><a class="header" href="#kbet-and-uatkbetug">Kbet and uat.kbet.ug.</a></h2>
+<p>During the test, this being one of the busiest internet facing assets i discovered, i had to specifically give special attenssion to it in a perspective of an attacker.. most of the discoveries i found here were still reconnaisece based, but with deep analysis can lead to not only account take over but something bigger.</p>
+<h3 id="recon"><a class="header" href="#recon">recon</a></h3>
+<p>I started with running a simple subdomain recon on the kbet.ug page to see how many different subdomains are associated with it.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/bluecube/uat_kbet.png" alt="kbet"><span class="img-wrapper"><img src="./images/bluecube/uat_kbet.png" alt="kbet"></span></label></p>
+<p>As u can see.. I managed to uncover the staging and testing endpoint <strong>uat</strong>.
+So after that i decided to run more enumeration on the uat subdomain leaving out the kbet.ug since it is running real data.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/bluecube/docsbet.png" alt="kbetdocs"><span class="img-wrapper"><img src="./images/bluecube/docsbet.png" alt="kbetdocs"></span></label></p>
+<p>when i ran the directory enumeration, realised that the api docs was returning a <strong>200OK</strong> which means accessible.. so let me try to access it</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="./images/bluecube/openapi.png" alt="web"><span class="img-wrapper"><img src="./images/bluecube/openapi.png" alt="web"></span></label></p>
+<p>The file was accessible on web and this impliess i could properly download it. After downloading it, the file had over 10K lines.. so i had to find a way of automating this.. when i went through the filee by accessing the <a href="https://uat.kbet.ug/openapi.json">url</a>, i was able to see how the document is shaped and the different parameters.. so this aided me to automate my scans with a simple bash script.</p>
+<pre><code class="language-bash">FILE="$1"
+
+echo "=== Global default security (applies unless overridden per-operation) ==="
+jq '.security // "NONE DEFINED AT ROOT"' "$FILE"
+echo
+
+echo "=== Operations with NO 'security' key (inherit global default -- verify that's intended) ==="
+jq -r '
+  .paths | to_entries[] as $p |
+  $p.value | to_entries[] |
+  select(.key as $m | ["get","post","put","patch","delete"] | index($m)) |
+  select(.value.security == null) |
+  "\(.value.operationId // "no-operationId")  -&gt;  \($p.key)  [\(.key | ascii_upcase)]"
+' "$FILE"
+echo
+
+echo "=== Operations with EXPLICIT EMPTY security ([]) -- auth explicitly disabled ==="
+jq -r '
+  .paths | to_entries[] as $p |
+  $p.value | to_entries[] |
+  select(.key as $m | ["get","post","put","patch","delete"] | index($m)) |
+  select(.value.security == []) |
+  "\(.value.operationId // "no-operationId")  -&gt;  \($p.key)  [\(.key | ascii_upcase)]"
+' "$FILE"
+echo
+
+echo "=== Bonus: operations touching admin/internal/staff/debug/private keywords ==="
+jq -r '
+  .paths | to_entries[] |
+  select(.key | test("admin|internal|staff|debug|private|ops"; "i")) |
+  .key
+' "$FILE"
+</code></pre>
+<p>this was to help me see the different paths and the protection measures they might be having… so when i ran it.. i got quite alot of information about the different paths..</p>
+<details>
+<summary><strong>Click to expand — API security check script output (check_sec.sh)</strong></summary>
+<pre><code class="language-bash">└─$ ./check_sec.sh open.json    
+=== Global default security (applies unless overridden per-operation) ===
+"NONE DEFINED AT ROOT"
+
+=== Operations with NO 'security' key (inherit global default -- verify that's intended) ===
+list_sports_api_sports_get  -&gt;  /api/sports  [GET]
+get_sport_api_sports__sport_id__get  -&gt;  /api/sports/{sport_id}  [GET]
+list_sport_competitions_api_sports__sport_id__competitions_get  -&gt;  /api/sports/{sport_id}/competitions  [GET]
+list_competitions_api_competitions_get  -&gt;  /api/competitions  [GET]
+list_popular_leagues_api_competitions_popular_get  -&gt;  /api/competitions/popular  [GET]
+list_live_competitions_api_competitions_live_get  -&gt;  /api/competitions/live  [GET]
+get_competition_api_competitions__competition_id__get  -&gt;  /api/competitions/{competition_id}  [GET]
+list_events_api_events_get  -&gt;  /api/events  [GET]
+count_top_games_api_events_top_games_count_get  -&gt;  /api/events/top-games/count  [GET]
+count_live_events_api_events_live_count_get  -&gt;  /api/events/live/count  [GET]
+list_live_events_api_events_live_get  -&gt;  /api/events/live  [GET]
+list_upcoming_events_api_events_upcoming_get  -&gt;  /api/events/upcoming  [GET]
+get_event_api_events__event_id__get  -&gt;  /api/events/{event_id}  [GET]
+get_event_markets_api_events__event_id__markets_get  -&gt;  /api/events/{event_id}/markets  [GET]
+list_market_types_api_markets_types_get  -&gt;  /api/markets/types  [GET]
+get_market_api_markets__market_id__get  -&gt;  /api/markets/{market_id}  [GET]
+get_market_selections_api_markets__market_id__selections_get  -&gt;  /api/markets/{market_id}/selections  [GET]
+register_api_auth_register_post  -&gt;  /api/auth/register  [POST]
+login_api_auth_login_post  -&gt;  /api/auth/login  [POST]
+refresh_token_api_auth_refresh_post  -&gt;  /api/auth/refresh  [POST]
+forgot_password_endpoint_api_auth_forgot_password_post  -&gt;  /api/auth/forgot-password  [POST]
+reset_password_endpoint_api_auth_reset_password_post  -&gt;  /api/auth/reset-password  [POST]
+verify_reset_code_endpoint_api_auth_verify_reset_code_post  -&gt;  /api/auth/verify-reset-code  [POST]
+list_jackpots_api_jackpots_get  -&gt;  /api/jackpots  [GET]
+balance_stream_api_sse_balance_get  -&gt;  /api/sse/balance  [GET]
+get_active_banners_api_banners_get  -&gt;  /api/banners  [GET]
+get_active_announcements_api_announcements_get  -&gt;  /api/announcements  [GET]
+get_all_content_api_content_get  -&gt;  /api/content  [GET]
+get_footer_links_api_footer_links_get  -&gt;  /api/footer-links  [GET]
+get_content_by_slug_api_content__slug__get  -&gt;  /api/content/{slug}  [GET]
+list_featured_api_featured_get  -&gt;  /api/featured  [GET]
+get_network_prefixes_api_config_networks_get  -&gt;  /api/config/networks  [GET]
+get_runtime_config_api_config_runtime_get  -&gt;  /api/config/runtime  [GET]
+search_api_search_get  -&gt;  /api/search  [GET]
+casino_lobby_api_casino_lobby_get  -&gt;  /api/casino/lobby  [GET]
+list_casino_games_api_casino_games_get  -&gt;  /api/casino/games  [GET]
+get_game_image_api_casino_games__game_id__image__version__get  -&gt;  /api/casino/games/{game_id}/image/{version}  [GET]
+get_game_banner_api_casino_games__game_id__banner__version__get  -&gt;  /api/casino/games/{game_id}/banner/{version}  [GET]
+list_jackpots_api_casino_jackpots_get  -&gt;  /api/casino/jackpots  [GET]
+admin_sync_catalog_api_casino_admin_sync_catalog_post  -&gt;  /api/casino/admin/sync-catalog  [POST]
+admin_create_promotion_api_casino_admin_promotions_post  -&gt;  /api/casino/admin/promotions  [POST]
+admin_get_promotion_api_casino_admin_promotions__bonus_id__players__player_id__get  -&gt;  /api/casino/admin/promotions/{bonus_id}/players/{player_id}  [GET]
+admin_delete_promotion_api_casino_admin_promotions__bonus_id__players__player_id__delete  -&gt;  /api/casino/admin/promotions/{bonus_id}/players/{player_id}  [DELETE]
+verify_session_endpoint_api_casino_providers_qtech_accounts__player_id__session_get  -&gt;  /api/casino/providers/qtech/accounts/{player_id}/session  [GET]
+get_balance_endpoint_api_casino_providers_qtech_accounts__player_id__balance_get  -&gt;  /api/casino/providers/qtech/accounts/{player_id}/balance  [GET]
+transaction_endpoint_api_casino_providers_qtech_transactions_post  -&gt;  /api/casino/providers/qtech/transactions  [POST]
+rollback_endpoint_api_casino_providers_qtech_transactions_rollback_post  -&gt;  /api/casino/providers/qtech/transactions/rollback  [POST]
+bonus_status_endpoint_api_casino_providers_qtech_bonus_status_post  -&gt;  /api/casino/providers/qtech/bonus/status  [POST]
+bonus_rewards_endpoint_api_casino_providers_qtech_bonus_rewards_post  -&gt;  /api/casino/providers/qtech/bonus/rewards  [POST]
+get_balance_endpoint_api_casino_providers_egs_api_v1_game_getBalance_post  -&gt;  /api/casino/providers/egs/api/v1/game/getBalance  [POST]
+debit_endpoint_api_casino_providers_egs_api_v1_game_debit_post  -&gt;  /api/casino/providers/egs/api/v1/game/debit  [POST]
+credit_endpoint_api_casino_providers_egs_api_v1_game_credit_post  -&gt;  /api/casino/providers/egs/api/v1/game/credit  [POST]
+game_reward_endpoint_api_casino_providers_egs_api_v1_game_gameReward_post  -&gt;  /api/casino/providers/egs/api/v1/game/gameReward  [POST]
+post_bet_history_endpoint_api_casino_providers_egs_api_v1_game_postBetHistory_post  -&gt;  /api/casino/providers/egs/api/v1/game/postBetHistory  [POST]
+cancel_bet_endpoint_api_casino_providers_egs_api_v1_game_cancelBet_post  -&gt;  /api/casino/providers/egs/api/v1/game/cancelBet  [POST]
+debit_batch_endpoint_api_casino_providers_egs_api_v1_game_debitBatch_post  -&gt;  /api/casino/providers/egs/api/v1/game/debitBatch  [POST]
+credit_batch_endpoint_api_casino_providers_egs_api_v1_game_creditBatch_post  -&gt;  /api/casino/providers/egs/api/v1/game/creditBatch  [POST]
+cancel_bet_batch_endpoint_api_casino_providers_egs_api_v1_game_cancelBetBatch_post  -&gt;  /api/casino/providers/egs/api/v1/game/cancelBetBatch  [POST]
+tip_batch_endpoint_api_casino_providers_egs_api_v1_game_tipBatch_post  -&gt;  /api/casino/providers/egs/api/v1/game/tipBatch  [POST]
+cancel_tip_batch_endpoint_api_casino_providers_egs_api_v1_game_cancelTipBatch_post  -&gt;  /api/casino/providers/egs/api/v1/game/cancelTipBatch  [POST]
+update_transactions_endpoint_api_casino_providers_egs_api_v1_game_updateTransactions_post  -&gt;  /api/casino/providers/egs/api/v1/game/updateTransactions  [POST]
+get_lobby_endpoint_api_virtual_lobby_get  -&gt;  /api/virtual/lobby  [GET]
+get_upcoming_endpoint_api_virtual_upcoming_get  -&gt;  /api/virtual/upcoming  [GET]
+get_results_endpoint_api_virtual_results_get  -&gt;  /api/virtual/results  [GET]
+get_event_endpoint_api_virtual_events__event_id__get  -&gt;  /api/virtual/events/{event_id}  [GET]
+load_share_code_endpoint_api_virtual_share_code__code__get  -&gt;  /api/virtual/share-code/{code}  [GET]
+register_api_momo_register_post  -&gt;  /api/momo/register  [POST]
+token_validate_api_momo_token_validate__msisdn__post  -&gt;  /api/momo/token/validate/{msisdn}  [POST]
+token_validate_api_momo_token_validate__msisdn__post  -&gt;  /api/momo/token/validate/{msisdn}  [GET]
+validate_token_api_momo_validate_post  -&gt;  /api/momo/validate  [POST]
+momo_confirm_api_momo_post  -&gt;  /api/momo  [POST]
+momo_catchall_api_momo__subpath__patch  -&gt;  /api/momo/{subpath}  [PATCH]
+momo_catchall_api_momo__subpath__patch  -&gt;  /api/momo/{subpath}  [DELETE]
+momo_catchall_api_momo__subpath__patch  -&gt;  /api/momo/{subpath}  [GET]
+momo_catchall_api_momo__subpath__patch  -&gt;  /api/momo/{subpath}  [PUT]
+momo_catchall_api_momo__subpath__patch  -&gt;  /api/momo/{subpath}  [POST]
+root__get  -&gt;  /  [GET]
+health_check_health_get  -&gt;  /health  [GET]
+
+=== Operations with EXPLICIT EMPTY security ([]) -- auth explicitly disabled ===
+
+=== Bonus: operations touching admin/internal/staff/debug/private keywords ===
+/api/casino/admin/sync-catalog
+/api/casino/admin/promotions
+/api/casino/admin/promotions/{bonus_id}/players/{player_id}
+</code></pre>
+</details>
+<p>The above analysis identified all API paths that are not protected by JWT authentication. Given sufficient time and motivation, an attacker can systematically work through these exposed paths to identify exploitable entry points. It is critical to understand that the documentation for a private API such as the KBET API must never be publicly accessible, as it provides a complete map of the application’s infrastructure, endpoints, and security boundaries to anyone who retrieves it.</p>
+<h2 id="recommended-remediations"><a class="header" href="#recommended-remediations">Recommended Remediations</a></h2>
+<p>The following remediations are recommended to reduce the attack surface identified during this assessment, ordered by priority.</p>
+<p><strong>1. Restrict the UAT/Staging Environment to Internal Access Only</strong></p>
+<p><code>uat.kbet.ug</code> should not be reachable from the public internet under any circumstances. Staging and UAT subdomains are well-known naming conventions that attackers specifically target during reconnaissance, as they often run with weaker security controls than production. Access should be restricted to the internal network or a VPN-gated connection only.</p>
+<p><strong>2. Remove Public Access to the Private API Documentation</strong></p>
+<p>The KBET API specification must not be publicly downloadable. As demonstrated in this assessment, the API documentation provides a complete map of every endpoint in the platform, which authentication requirements apply to each one, and which paths may be worth targeting. This document should be stored internally and access restricted to authorised personnel only.</p>
+<p><strong>3. Place All Subdomains Behind a Unified Firewall and WAF</strong></p>
+<p>Several BlueCube subdomains are not routed through the application firewall currently in use. This allows an attacker to enumerate and directly reach internal infrastructure, bypassing perimeter controls entirely. All internet-facing assets should be placed behind a centralised Web Application Firewall with consistent rulesets applied across every subdomain.</p>
+<p><strong>4. Disable or Restrict Server Diagnostic Pages</strong></p>
+<p>The Apache <code>/server-status</code> page was found accessible externally on multiple hosts. This page exposes real-time server activity, active connections, client IP addresses, and request URIs, and was the source of the earlier disclosure of live mobile money API traffic. Server status pages must be restricted to localhost access only, or disabled entirely on internet-facing hosts. The same applies to any other diagnostic or monitoring endpoints such as <code>/nagios</code>.</p>
+<p><strong>5. Decommission or Block Abandoned Subdomains</strong></p>
+<p>A number of subdomains were identified that are either no longer active or appear to be forgotten assets. Abandoned subdomains expand the attack surface without providing any operational value and should be removed from DNS or blocked at the firewall level. The following subdomains are recommended for immediate review and decommissioning:</p>
+<ul>
+<li><code>advance.bluecube.co.ug</code> (confirmed no longer active)</li>
+<li><code>helpdesk.bluecube.co.ug</code> (confirmed running legacy software)</li>
+<li><code>news.bluecube.co.ug</code></li>
+<li><code>new.bluecube.co.ug</code></li>
+<li><code>site.bluecube.co.ug</code> and <code>www.site.bluecube.co.ug</code> (confirmed indicators of compromise)</li>
+</ul>
+<p><strong>6. Implement Rate Limiting, Account Lockout, and Brute-Force Protection</strong></p>
+<p>No rate limiting or account lockout controls were observed on authentication-adjacent endpoints during testing. It was possible to run concurrent brute-force requests without triggering any blocking or throttling response. The following controls should be implemented:</p>
+<ul>
+<li>Rate limiting on all authentication endpoints including login, password reset, and token validation</li>
+<li>Account lockout after a configurable number of consecutive failed login attempts</li>
+<li>IP-based throttling and blocking for repeated failed attempts across multiple accounts</li>
+<li>CAPTCHA or proof-of-work challenges on high-value endpoints such as registration and login</li>
+</ul>
+<p><strong>7. Investigate and Remediate the Compromise of site.bluecube.co.ug</strong></p>
+<p>Directory enumeration of <code>site.bluecube.co.ug</code> returned redirects to third-party gambling and unrelated content, which is a strong indicator that the WordPress instance or one of its plugins has already been compromised by an external party. This site should be treated as actively compromised until a full forensic review of the WordPress installation, its plugins, and its database has been completed. The site should be taken offline or isolated while remediation is carried out.</p>
+<p><strong>8. Review and Disable the HTTP TRACE Method</strong></p>
+<p>The <code>TRACE</code> HTTP method was found enabled on <code>mail.bluecube.co.ug</code>. This method should be disabled on all hosts as it serves no legitimate production purpose and can be leveraged in Cross-Site Tracing attacks. Most web servers allow this to be disabled with a single configuration directive.</p>
+<p><strong>9. Review SMTP Configuration for Open Relay</strong></p>
+<p>The mail server should be tested for open relay behaviour, which would allow it to be used to send email on behalf of arbitrary domains. If open relay is confirmed, the SMTP configuration should be updated to restrict mail relay to authorised sender addresses and domains only.</p>
+<p><strong>10. Enforce Authentication on All Sensitive API Endpoints</strong></p>
+<p>All endpoints carrying admin, internal, provider, callback, or financial naming conventions must require valid JWT authentication. Endpoints such as <code>/api/casino/admin/sync-catalog</code>, <code>/api/casino/admin/promotions</code>, and the MoMo callback routes should be reviewed immediately to confirm that appropriate access controls are enforced and that no sensitive operation can be triggered by an unauthenticated request.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="SOC_lab101.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="SOC_lab101.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
